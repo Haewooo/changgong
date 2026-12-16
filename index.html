@@ -177,6 +177,7 @@ body.space #hud.warp .arc{stroke:var(--indigo)}
 #thr span{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.06em;mix-blend-mode:difference}
 #mapBox{position:absolute;top:calc(64px + var(--st));right:calc(14px + var(--sr));width:168px;height:168px;border-radius:50%;padding:0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
 #mapBox canvas{width:100%;height:100%;display:block}
+#startVer{margin:-6px 0 8px;text-align:right;font-size:11px;letter-spacing:.04em;color:rgba(235,240,255,.5);min-height:13px}
 #mapBox::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;will-change:transform;
   background:conic-gradient(from 0deg,rgba(93,255,155,0) 0deg 290deg,rgba(93,255,155,.06) 320deg,rgba(93,255,155,.26) 358.5deg,rgba(150,255,190,.95) 359.2deg 360deg);
   animation:radar 4s linear infinite}
@@ -402,6 +403,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 <div id="start" class="ov hide">
   <div class="sheet glass">
     <div class="brand"><h1><img class="mark" src="brand/logo.svg" alt="">창<em>공</em></h1><p class="maker">창공 <span>Industries</span></p></div>
+    <p class="ver num" id="startVer"></p>
     <p class="lede">창공 Industries의 차세대 극초음속 항공우주기. 활주로 이륙부터 궤도 진입, 초광속 항행, 달·화성 착륙까지 단일 기체로 수행합니다. 실측 지형 데이터 기반, 오프라인 운용 지원.</p>
     <h2>도시</h2>
     <div class="grid" id="presetsCity"></div>
