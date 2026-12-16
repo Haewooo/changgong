@@ -30,19 +30,33 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 
 | Key | Action |
 |---|---|
-| Space / Shift | Throttle up / down (afterburner above 100%) |
-| Mouse, arrow keys | Fly |
+| W / ↑ | Nose up |
+| S / ↓ | Nose down |
+| A / ← | Turn left |
+| D / → | Turn right |
+| Mouse | Fly (toggle with M) |
+| Space / E | Throttle up (afterburner above 100%) |
+| Shift / Q | Throttle down |
 | R | Warp boost (warp in space) |
 | N | Switch to the fusion rocket manually |
-| G / B | Landing gear / brake |
-| Y | Autopilot |
+| G | Landing gear |
+| B | Brake · airbrake |
+| H | Vertical takeoff and landing (VTOL) |
+| X | Space flight assist (FA) on/off |
+| Y | Autopilot (aligns to the target in space) |
 | T | Destination (planets, stars, places and airports on Earth) |
-| O | World map |
 | K | In space, return to the terrain of the nearest planet |
-| L | Missile (2 per sortie) |
+| L | Fire missile (2 per sortie) |
 | Z twice | Eject |
+| C | Switch view (chase · cockpit) |
+| V (hold, move mouse) | Look around |
+| J | Minimap on/off |
+| O | World map |
+| M | Mouse flying on/off |
+| F | Full screen |
+| P / Esc | Menu |
 
-Keys can be changed under Pause → Controls. On iPad you fly with on-screen buttons, which can be hidden in Settings.
+Keys can be changed under Pause → Controls. Gamepads are supported; on iPad you fly with on-screen buttons, which can be hidden in Settings.
 
 ## This repository
 
