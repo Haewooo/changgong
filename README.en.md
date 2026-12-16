@@ -1,0 +1,63 @@
+# 창공 (Changgong)
+
+[한국어](README.md) | **English**
+
+**Next-generation hypersonic aerospace flight system by 창공 Industries**
+
+Changgong flies a single airframe from a runway takeoff through the atmosphere, into orbit, across interstellar space at faster-than-light speed, and down onto the Moon and Mars.
+It runs on measured satellite imagery and terrain elevation data, and after the first visit it works without a network connection.
+
+- **Live:** https://haewooo.github.io/changgong/
+- **Install:** on iPad, open it in Safari and choose "Add to Home Screen". On a laptop, choose "Install app" in the Chrome or Edge address bar.
+- **Developer:** 창공 Industries
+
+---
+
+## Features
+
+- **Measured Earth**: fly over real satellite imagery and terrain elevation. There are no boundaries, and the administrative area below you is shown at the top left of the screen.
+- **Takeoff and landing**: take off from the Gimpo runway. Lower the landing gear and approach below the landing speed to touch down anywhere on land.
+- **Combined propulsion (TBCC)**: turbofan, afterburner, ramjet and scramjet switch automatically with speed and air density, and a fusion rocket takes over at high altitude. There is no altitude limit.
+- **Warp boost**: ignites the scramjets in stages for maximum thrust. The cooldown can be turned off in Settings.
+- **Spaceflight**: fly freely among the planets and moons at their real positions for today's date, and among 28,000 stars placed at their real distances.
+- **Faster-than-light travel (warp)**: slows near bodies and accelerates in interstellar space, up to a billion times the speed of light. Hitting a body during warp destroys the airframe. Approaching Earth, the Moon or Mars hands over to measured terrain so you can land.
+- **Search and navigation**: press T to search for a place or address and set it as the destination, then fly there with the autopilot (Y) or jump there at once.
+- **Instrument landing (ILS)**: built on the real positions of about 6,700 runways worldwide, the HUD shows the runway outline and localizer and glideslope guidance on approach. Set an airport (for example Gimpo or ICN) as the destination with T and turn on the autopilot: it joins the approach, descends, lowers the gear and lands. If it leaves the approach path, it goes around and tries again.
+- **World map**: tap the minimap or press O. It shows your position and administrative area, the path flown and the destination, and can be zoomed and panned.
+- **Ground proximity warning (GPWS)**: real aircraft warning voices ("Pull up", "Bank angle", altitude callouts and more).
+- **Also**: Korean, English and Japanese; fighter HUD; cockpit view; radar minimap; missiles; ejection; OSM 3D buildings; rebindable keys; gamepad and touch controls.
+
+## Controls
+
+| Key | Action |
+|---|---|
+| Space / Shift | Throttle up / down (afterburner above 100%) |
+| Mouse, arrow keys | Fly |
+| R | Warp boost (warp in space) |
+| N | Switch to the fusion rocket manually |
+| G / B | Landing gear / brake |
+| Y | Autopilot |
+| T | Destination (planets, stars, places and airports on Earth) |
+| O | World map |
+| K | In space, return to the terrain of the nearest planet |
+| L | Missile (2 per sortie) |
+| Z twice | Eject |
+
+Keys can be changed under Pause → Controls. On iPad you fly with on-screen buttons, which can be hidden in Settings.
+
+## This repository
+
+This repository holds only the built app files for deployment, served with GitHub Pages.
+
+## Technology and data sources
+
+- CesiumJS (Apache 2.0), Three.js (MIT), glTF Transform
+- Imagery: Sentinel-2 cloudless by EOX (CC BY 4.0, contains Copernicus Sentinel data), Esri World Imagery (online only, never stored), NASA Blue Marble / Black Marble
+- Terrain: Mapzen Terrain Tiles (AWS Open Data); the Moon and Mars from NASA PDS (LRO LOLA, MGS MOLA) and NASA Trek
+- Stars: HYG database (David Nash, CC BY-SA 4.0)
+- Place names: Natural Earth, southkorea-maps (Statistics Korea boundaries)
+- Buildings: OpenStreetMap (ODbL)
+- Runways: OurAirports (public domain)
+- GPWS recordings: streamed at run time from the GeoFS community collections (tylerbmusic, ISA1716) and not included in the app. Phrases without a recording use voices made with Kokoro TTS.
+- Airframe: "Emerald Horizon Rising", a model made with Meshy (CC BY 4.0)
+- Google 3D cities turn on only with your own Google Maps key and are never stored offline, as its terms require.
