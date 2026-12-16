@@ -76,5 +76,5 @@
 - 활주로: OurAirports (퍼블릭 도메인)
 - GPWS 녹음: GeoFS 커뮤니티 모음(tylerbmusic, ISA1716)에서 실행 중에 받아옵니다. 앱에는 포함되어 있지 않습니다. 녹음이 없는 문구는 Kokoro TTS로 만든 음성을 사용합니다.
 - 기체: "Emerald Horizon Rising", Meshy로 제작한 모델 (CC BY 4.0)
-- 사출 좌석·조종사: 프로젝트 제작자가 Meshy로 만든 모델
+- 사출 좌석·조종사, 낙하산, 미사일: 프로젝트 제작자가 Meshy로 만든 모델
 - Google 3D 도시는 본인 Google Maps 키가 있을 때만 활성화되며, 약관에 따라 오프라인 저장은 하지 않습니다.
