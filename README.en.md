@@ -40,7 +40,7 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 | R | Warp boost (warp in space) |
 | N | Switch to the fusion rocket manually |
 | G | Landing gear |
-| B | Brake · airbrake |
+| B | Brake · airbrake · retro thrusters (high altitude, Mars, space) |
 | H | Vertical takeoff and landing (VTOL) |
 | X | Space flight assist (FA) on/off |
 | Y | Autopilot (aligns to the target in space) |
