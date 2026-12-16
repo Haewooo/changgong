@@ -16,8 +16,11 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 
 - **Measured Earth**: fly over real satellite imagery and terrain elevation. There are no boundaries, and the administrative area below you is shown at the top left of the screen.
 - **Takeoff and landing**: take off from the Gimpo runway. Lower the landing gear and approach below the landing speed to touch down anywhere on land.
+- **Vertical takeoff and landing (VTOL)**: press H to lift straight off a runway or any terrain, hover, and set down vertically. On the Moon and Mars, turn on descent guidance in orbit and come down slowly to land.
 - **Combined propulsion (TBCC)**: turbofan, afterburner, ramjet and scramjet switch automatically with speed and air density, and a fusion rocket takes over at high altitude. There is no altitude limit.
 - **Warp boost**: ignites the scramjets in stages for maximum thrust. The cooldown can be turned off in Settings.
+- **Retro thrusters**: where the air is too thin for the airbrake (high altitude, Mars, the Moon), B fires forward-facing nozzles by the nose to slow down.
+- **Airframe buffet**: the airframe shakes as it really would from transonic shocks, flow separation near the stall, the landing gear and airbrake, and fast low-level flight, carried through sound and gamepad rumble. It can be turned off in Settings.
 - **Spaceflight**: fly freely among the planets and moons at their real positions for today's date, and among 28,000 stars placed at their real distances.
 - **Faster-than-light travel (warp)**: slows near bodies and accelerates in interstellar space, up to a billion times the speed of light. Hitting a body during warp destroys the airframe. Approaching Earth, the Moon or Mars hands over to measured terrain so you can land.
 - **Search and navigation**: press T to search for a place or address and set it as the destination, then fly there with the autopilot (Y) or jump there at once.
