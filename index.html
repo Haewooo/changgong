@@ -187,6 +187,31 @@ body.space #hud.warp .arc{stroke:var(--indigo)}
 #wmBtns{position:absolute;right:calc(14px + var(--sr));bottom:calc(18px + var(--sb, 0px));display:flex;gap:8px}
 .wmb{min-width:44px;height:44px;border-radius:22px;padding:0 14px;font-size:15px;font-weight:600;color:var(--label)}
 .wmb.wide{font-size:14px}
+#devhud{position:fixed;left:calc(var(--sl) + 12px);top:calc(var(--st) + 92px);z-index:30;width:min(380px,calc(100vw - 24px));max-height:calc(100% - 120px);overflow:auto;padding:14px;border-radius:var(--r-md);pointer-events:auto;font-size:13px;line-height:1.35;-webkit-user-select:text;user-select:text}
+#devhud header{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+#devhud .dh-title{font-size:15px;font-weight:700;letter-spacing:-.01em}
+#devhud .dh-ver{font-size:11px;font-weight:600;color:var(--accent);background:rgba(100,210,255,.14);border-radius:999px;padding:2px 8px}
+#devhud .dh-btn{margin-left:auto;height:28px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:12px;font-weight:600}
+#devhud .dh-btn:active,#devhud .dh-x:active{background:var(--fill2)}
+#devhud .dh-x{width:28px;height:28px;border-radius:50%;background:var(--fill);font-size:12px;color:var(--label2);display:grid;place-items:center}
+#devhud .dh-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#devhud .dh-metrics div{background:rgba(118,118,128,.16);border-radius:var(--r-sm);padding:8px 10px}
+#devhud .dh-metrics span{display:block;font-size:11px;font-weight:600;color:var(--label3);letter-spacing:.02em}
+#devhud .dh-metrics b{display:block;margin-top:2px;font-size:19px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+#devhud .dh-metrics small{font-size:11px;font-weight:600;color:var(--label3);margin-left:2px}
+#devhud [data-tone=ok]{color:var(--green)}#devhud [data-tone=mid]{color:var(--yellow)}#devhud [data-tone=bad]{color:var(--red)}
+#devhud .dh-graph{display:block;width:100%;height:44px;margin:10px 0 12px;border-radius:8px;background:rgba(118,118,128,.1)}
+#devhud .dh-kv{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0 0 12px}
+#devhud .dh-kv dt{color:var(--label3);font-size:12px;font-weight:500}
+#devhud .dh-kv dd{margin:0;color:var(--label);font-size:12px;text-align:right;overflow-wrap:anywhere}
+#devhud .dh-log{list-style:none;margin:0;padding:10px 0 0;border-top:.5px solid var(--sep);max-height:150px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+#devhud .dh-log li{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:baseline;font-size:12px}
+#devhud .dh-log .empty{display:block;color:var(--label3)}
+#devhud .dh-log time{color:var(--label3);font-size:11px}
+#devhud .dh-log .msg{color:var(--label2);overflow-wrap:anywhere}
+#devhud .lv{font-size:10px;font-weight:700;letter-spacing:.04em;padding:1px 6px;border-radius:6px;background:rgba(100,210,255,.16);color:var(--accent)}
+#devhud .lv.warn{background:rgba(255,214,10,.16);color:var(--yellow)}#devhud .lv.err{background:rgba(255,69,58,.18);color:var(--red)}
+@media (prefers-reduced-transparency:reduce){#devhud{background:var(--glass-strong)}}
 #startVer{margin:-6px 0 8px;text-align:right;font-size:11px;letter-spacing:.04em;color:rgba(235,240,255,.5);min-height:13px}
 #mapBox::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;will-change:transform;
   background:conic-gradient(from 0deg,rgba(93,255,155,0) 0deg 290deg,rgba(93,255,155,.06) 320deg,rgba(93,255,155,.26) 358.5deg,rgba(150,255,190,.95) 359.2deg 360deg);
