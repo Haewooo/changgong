@@ -1,8 +1,8 @@
-# 창공 (Changgong)
+# Changgong Industries
 
 [한국어](README.md) | **English**
 
-**Next-generation hypersonic aerospace flight system by 창공 Industries**
+**Next-generation hypersonic aerospace flight system by Changgong Industries**
 
 Changgong flies a single airframe from a runway takeoff through the atmosphere, into orbit, across interstellar space at faster-than-light speed, and down onto the Moon and Mars.
 It runs on measured satellite imagery and terrain elevation data, and after the first visit it works without a network connection.
