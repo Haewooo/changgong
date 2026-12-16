@@ -198,6 +198,7 @@ body.touch #mapBox{top:calc(64px + var(--st));width:132px;height:132px}
 .ov.dim .sheet{width:min(560px,100%)}
 @keyframes materialize{from{opacity:0;transform:translateY(14px) scale(.97);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
 .brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+h1 .mark{height:.78em;width:auto;margin-right:.18em;vertical-align:-.04em}
 .brand .maker{margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(235,240,255,.62)}
 h1{margin:0;font-size:clamp(40px,6vw,52px);line-height:1;font-weight:700;letter-spacing:-.035em}
 h1 em{font-style:normal;color:var(--accent)}
@@ -361,7 +362,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 
 <div id="start" class="ov hide">
   <div class="sheet glass">
-    <div class="brand"><h1>창<em>공</em></h1><p class="maker">창공 다이나믹스</p></div>
+    <div class="brand"><h1><img class="mark" src="brand/logo.svg" alt="">창<em>공</em></h1><p class="maker">Changgong Industries Co., Ltd.</p></div>
     <p class="lede">활주로에서 이륙해 우주로, 초광속으로 달과 화성까지. 실제 지형 위에 착륙하고, 인터넷 없이도 날 수 있어요.</p>
     <h2>도시</h2>
     <div class="grid" id="presetsCity"></div>
@@ -402,6 +403,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 
     <h2>화면</h2>
     <div class="group">
+      <div class="rowi col"><span>언어 · Language</span><div class="seg" id="sLang"></div></div>
       <div class="rowi col"><span>위성사진</span><div class="seg" id="sImg"></div></div>
       <div class="rowi col"><span>시간</span><div class="seg" id="sTod"></div></div>
       <div class="rowi col"><span>그래픽</span><div class="seg" id="sQ"></div></div>
@@ -410,6 +412,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <div class="rowi"><span>3인칭 수평 유지 (켜면 하늘이 늘 위 · 루프 땐 카메라가 돌아 따라가요)</span><input type="checkbox" class="switch" id="sLevel"></div>
       <div class="rowi"><span>주변 둘러보기 (오른쪽 마우스 · V · 오른쪽 화면 드래그)</span><input type="checkbox" class="switch" id="sLook"></div>
       <div class="rowi"><span>지도</span><input type="checkbox" class="switch" id="sMap"></div>
+      <div class="rowi"><span>기체 로고 (날개 위 흰색 도장)</span><input type="checkbox" class="switch" id="sDecal"></div>
       <div class="rowi"><span>터치 버튼 표시 (끄면 화면이 깨끗해요 · 키보드나 게임패드로 조종)</span><input type="checkbox" class="switch" id="sTouchUi"></div>
     </div>
     <p class="note">고해상도는 인터넷이 될 때 Esri 위성사진(달·화성은 NASA Trek)을 받아와요. 인터넷이 없으면 앱에 든 사진을 써요.</p>
@@ -471,7 +474,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   </div>
 </div>
 
-<div id="boot"><div><h1>창<em>공</em></h1><p id="bootMsg">지구를 불러오는 중…</p></div></div>
+<div id="boot"><div><h1><img class="mark" src="brand/logo.svg" alt="">창<em>공</em></h1><p id="bootMsg">지구를 불러오는 중…</p></div></div>
 
 <script>window.CESIUM_BASE_URL = './cesium/';</script>
 <script src="cesium/Cesium.js"></script>
