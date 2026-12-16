@@ -335,7 +335,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   </div>
   <div id="odSeq" class="cap glass hide" role="status" aria-live="polite">
     <div class="lbl">TBCC 모드 전환</div>
-    <ol><li>흡입구 전환</li><li>램제트 점화</li><li>스크램제트 연소</li><li>오버드라이브 점화</li></ol>
+    <ol><li>흡입구 전환</li><li>램제트 점화</li><li>스크램제트 연소</li><li>워프 가속 점화</li></ol>
     <div class="bar"><i id="odBar"></i></div>
   </div>
   <div id="gpwsBox" class="gpws hide" role="alert"></div>
@@ -386,7 +386,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <button class="tb glass" id="bView" aria-label="시점 바꾸기"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>VIEW</button>
     </div>
     <div class="tcol">
-      <button class="tb glass" id="bOD" aria-label="오버드라이브"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="bODt">OVERDRIVE</span></button>
+      <button class="tb glass" id="bOD" aria-label="워프 가속"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="bODt">워프 가속</span></button>
       <div id="thr" class="glass" role="slider" aria-label="스로틀"><div id="thrFill"></div><div id="thrAB"></div><span>THR</span></div>
     </div>
   </div>
@@ -413,7 +413,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
         <span>왼쪽 화면</span><span>끌어서 조종</span>
         <span>THR 막대</span><span>스로틀</span>
         <span>GEAR · BRAKE</span><span>랜딩 기어 · 브레이크</span>
-        <span>OVERDRIVE · FTL</span><span>빛날 때 누르기 (우주에서는 초광속)</span>
+        <span>워프 가속 · FTL</span><span>빛날 때 누르기 (우주에서는 초광속)</span>
         <span>VTOL</span><span>수직 이착륙 · 달과 화성 착륙</span>
         <span>AP · VIEW</span><span>오토파일럿 · 3인칭/조종석 시점</span>
         <span>오른쪽 화면</span><span>끌어서 둘러보기 (설정에서 켜기)</span>
@@ -469,7 +469,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <div class="rowi col"><span>감도</span><input id="sSens" type="range" min="0.5" max="2" step="0.1" aria-label="조종 감도"></div>
       <div class="rowi"><span>상하 반전</span><input type="checkbox" class="switch" id="sInv"></div>
       <div class="rowi"><span>마우스로 조종</span><input type="checkbox" class="switch" id="sMouse"></div>
-      <div class="rowi"><span>OVERDRIVE 쿨다운</span><input type="checkbox" class="switch" id="sCool"></div>
+      <div class="rowi"><span>워프 가속 쿨다운</span><input type="checkbox" class="switch" id="sCool"></div>
       <div class="rowi"><span>소리</span><input type="checkbox" class="switch" id="sSound"></div>
       <div class="rowi"><span>GPWS 경고음</span><input type="checkbox" class="switch" id="sGpws"></div>
       <div class="rowi col"><span>경고 음성</span><div class="seg" id="sVoice"></div></div>
