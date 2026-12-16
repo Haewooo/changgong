@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>창공</title>
+<meta name="description" content="실제 지구 위를 나는 극초음속 비행. 오프라인에서도 동작합니다.">
+<meta name="theme-color" content="#000000">
+<meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="창공">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="cesium/Widgets/CesiumWidget/CesiumWidget.css">
+<style>
+/* ---------- Tokens (dark appearance; values follow Apple's dark system colours) ---------- */
+:root{
+  --label:#fff; --label2:rgba(235,235,245,.68); --label3:rgba(235,235,245,.42);
+  --sep:rgba(255,255,255,.14); --fill:rgba(118,118,128,.24); --fill2:rgba(118,118,128,.36);
+  --accent:#64d2ff; --on-accent:#00131c;
+  --green:#30d158; --yellow:#ffd60a; --red:#ff453a; --indigo:#7d7aff;
+  --glass:rgba(30,30,34,.52); --glass-strong:rgba(22,22,26,.7); --glass-edge:rgba(255,255,255,.16);
+  --blur:saturate(180%) blur(28px);
+  --r-lg:28px; --r-md:16px; --r-sm:12px;
+  --spring:cubic-bezier(.22,1,.36,1);
+  --sb:env(safe-area-inset-bottom,0px); --sr:env(safe-area-inset-right,0px); --sl:env(safe-area-inset-left,0px); --st:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--label);
+  font:17px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Segoe UI",Roboto,"Malgun Gothic",sans-serif;
+  -webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hide{display:none!important}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+#globe{position:fixed;inset:0}
+#globe .cesium-widget-credits{display:none}
+#credits{position:fixed;left:calc(10px + var(--sl));bottom:calc(6px + var(--sb));font-size:11px;max-width:58vw;z-index:2;pointer-events:none;opacity:.7}
+#credits *{font-size:11px!important;color:var(--label2)!important;display:inline!important}
+#credits img{height:14px;vertical-align:middle}
+#credits img[title="Cesium ion"],#credits .cesium-credit-expand-link{display:none!important}
+
+/* ---------- Glass material ---------- */
+.glass{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);
+  box-shadow:inset 0 1px 0 var(--glass-edge),inset 0 0 0 .5px rgba(255,255,255,.08),0 10px 40px rgba(0,0,0,.35)}
+.press{transition:transform .12s ease-out,background-color .2s}
+.press:active{transform:scale(.96)}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#fhud{position:absolute;inset:0;width:100%;height:100%}
+#hud.fighter #hudBottom{display:none}
+#hudTop{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center}
+.chip{height:28px;padding:0 12px;border-radius:14px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--label3)}
+.chip.good i{background:var(--green)}.chip.warn i{background:var(--yellow)}.chip.bad i{background:var(--red)}.chip.od i{background:var(--indigo);box-shadow:0 0 8px var(--indigo)}
+.chip.bad{color:#ffd1ce}
+#coord{position:absolute;top:calc(16px + var(--st));left:calc(16px + var(--sl));white-space:nowrap;font-size:12px;color:var(--label2);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#hudBottom{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;gap:10px;align-items:stretch}
+.cap{border-radius:22px;padding:10px 18px;display:grid;align-content:center;gap:2px;min-width:150px}
+.cap .lbl{font-size:11px;font-weight:600;letter-spacing:.07em;color:var(--label2);text-transform:uppercase}
+.cap .big{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+.cap .big small{font-size:14px;font-weight:500;color:var(--label2);letter-spacing:0;margin-left:4px}
+.cap .sub{font-size:13px;color:var(--label2);display:flex;gap:10px}
+.cap .sub b{color:var(--label);font-weight:600}
+.cap .sub span{white-space:nowrap}
+#capSpd{text-align:right;justify-items:end}
+#capInst{display:flex;gap:12px;align-items:center;padding:10px 14px}
+.inst{display:grid;justify-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--label2);letter-spacing:.04em}
+.inst svg{width:56px;height:56px;overflow:visible}
+.ring{fill:rgba(0,0,0,.18);stroke:rgba(255,255,255,.22);stroke-width:1.5}
+.arc{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;transition:stroke .3s}
+.inst text{fill:var(--label);font-size:12px;font-weight:600;text-anchor:middle}
+.sky{fill:rgba(100,210,255,.16)}.gnd{fill:rgba(255,179,64,.22)}
+.hz{stroke:#fff;stroke-width:1.4}.lad{stroke:rgba(255,255,255,.5);stroke-width:1}
+.wing{fill:none;stroke:var(--yellow);stroke-width:2.2;stroke-linecap:round}
+#hud.heat .arc{stroke:var(--red)}#hud.heat #kmh{color:#ff8a80}
+#hud.warp .arc{stroke:var(--indigo)}
+#coord b{display:block;font-weight:600;font-size:13px;color:var(--label);font-family:system-ui,-apple-system,sans-serif}
+#coord b:empty{display:none}
+#navCap{position:absolute;top:calc(58px + var(--st));left:calc(16px + var(--sl));min-width:0;padding:10px 14px;border-radius:18px;gap:4px}
+#navCap .row{display:flex;gap:10px;align-items:baseline;font-size:13px;color:var(--label2);white-space:nowrap}
+#navCap .row b{color:var(--label);font-weight:600}
+#navCap .pl{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+#tgtArrow{display:inline-block;width:16px;height:16px;vertical-align:-3px;transition:transform .2s}
+#odSeq{position:absolute;top:calc(52px + var(--st));left:50%;transform:translateX(-50%);min-width:0;padding:10px 16px 12px;gap:6px}
+#odSeq .lbl{color:var(--indigo)}
+#odSeq ol{list-style:none;margin:0;padding:0;display:flex;gap:14px;font-size:13px;color:var(--label3);white-space:nowrap}
+#odSeq li{display:flex;align-items:center;gap:6px}
+#odSeq li::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor}
+#odSeq li.done{color:var(--label2)}#odSeq li.done::before{background:var(--green);border-color:var(--green)}
+#odSeq li.now{color:var(--label);font-weight:600}#odSeq li.now::before{background:var(--indigo);border-color:var(--indigo);box-shadow:0 0 8px var(--indigo)}
+#odSeq .bar{height:3px;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+#odSeq .bar i{display:block;height:100%;background:var(--indigo);transform-origin:left;transform:scaleX(0)}
+.gpws{position:absolute;top:22%;left:50%;transform:translateX(-50%);padding:6px 18px;border-radius:10px;border:2px solid;font:800 26px/1.1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;white-space:nowrap;background:rgba(0,0,0,.35);text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none}
+.gpws.warning{color:var(--red);border-color:var(--red);animation:gpwsBlink 1s steps(2,jump-none) infinite}
+.gpws.caution{color:var(--yellow);border-color:var(--yellow)}
+@keyframes gpwsBlink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.gpws.warning{animation:none}}
+.chip.scr i{background:#5e5ce6;box-shadow:0 0 8px #5e5ce6}
+.chip.eng i{background:var(--accent)}.chip.ab i{background:#ff9f0a;box-shadow:0 0 8px #ff9f0a}.chip.fus i{background:#bf5af2;box-shadow:0 0 8px #bf5af2}
+#warp{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0}
+#ftlSheet .dest{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px;text-align:left}
+#ftlSheet .dest + .dest{box-shadow:inset 0 .5px 0 var(--sep)}
+#ftlSheet .dest .dot{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset -6px -6px 10px rgba(0,0,0,.45)}
+#ftlSheet .dest img{width:44px;height:44px;border-radius:10px;object-fit:cover;flex:none;background:#1c1c1e}
+#ftlSheet .dest b{display:block;font-size:16px;font-weight:600}
+#ftlSheet .dest span{font-size:13px;color:var(--label2)}
+#ftlSheet .dest kbd{margin-left:auto}
+#ftlSheet .dest[aria-current=true]{opacity:.45}
+#findBox .find{display:flex;align-items:center;gap:8px;padding:0 12px;height:44px;border-radius:12px;margin:0 0 6px}
+#findBox .find .i{width:18px;height:18px;opacity:.6;flex:none}
+#findBox input{flex:1;min-width:0;height:100%;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:16px}
+#findBox .note{margin:4px 4px 10px;min-height:1em}
+#findList:empty{display:none}
+#findList{margin-bottom:16px}
+#ftlSheet .dest .go{margin-left:auto;flex:none;padding:7px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:600}
+#ftlSheet .dest .go:active{opacity:.7}
+#thrAB{position:absolute;left:8px;right:8px;height:2px;border-radius:1px;background:rgba(255,159,10,.9);bottom:83.33%}
+#thr.ab #thrFill{background:linear-gradient(to top,rgba(100,210,255,.85) 0,rgba(100,210,255,.85) 83%,rgba(255,159,10,.9) 83%)}
+#aim{position:fixed;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);z-index:3;pointer-events:none}
+#aim::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,255,255,.35)}
+#aimDot{position:absolute;left:50%;top:50%;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px rgba(0,0,0,.35)}
+#toast{position:fixed;left:50%;top:calc(52px + var(--st));transform:translate(-50%,-8px) scale(.96);padding:12px 20px;border-radius:24px;font-size:15px;font-weight:600;z-index:6;opacity:0;
+  transition:opacity .25s,transform .45s var(--spring);pointer-events:none;text-align:center;max-width:min(86vw,520px)}
+#toast.on{opacity:1;transform:translate(-50%,0) scale(1)}
+
+
+/* ---------- Space mode ---------- */
+#space{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000;touch-action:none;transition:opacity .65s ease}
+#space.hide,#slabels.hide{display:none}
+#slabels{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.slabel{position:absolute;left:0;top:0;padding-left:12px;margin-top:-8px;font-size:11px;line-height:1.25;color:var(--label2);white-space:nowrap;text-shadow:0 1px 3px #000}
+.slabel::before{content:"";position:absolute;left:-4px;top:4px;width:8px;height:8px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.slabel b{display:block;font-weight:600;font-size:12px;color:var(--label)}
+.slabel span{font-variant-numeric:tabular-nums}
+.slabel.moon{opacity:.7}
+.slabel.ref b{color:#9fd8ff}
+.slabel.tgt{padding-left:26px;margin-top:-12px}.slabel.tgt::before{display:none}.slabel.tgt b{color:var(--accent)}
+body.space #navCap{display:none}
+.slabel.tgt b{color:var(--accent)}
+.slabel.tgt::before{box-shadow:inset 0 0 0 1.5px var(--accent)}
+#sOverlay{position:absolute;inset:0;width:100%;height:100%}
+#spaceBottom{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;gap:10px;align-items:stretch}
+#sSpd{text-align:right;justify-items:end}
+#sMid{display:flex;align-items:center;padding:10px 14px}
+body.space #hudBottom,body.space #gearP,body.space #coord,body.space #mapBox,body.space #bGear,body.space #bHover{display:none!important}
+body:not(.space) #bTgt{display:none}
+body.fhud #spaceBottom{display:none}
+body.space #hud.warp .arc{stroke:var(--indigo)}
+#spaceHud .cap{transition:box-shadow .4s ease,border-color .4s ease}
+#spaceHud.warp .arc{stroke:var(--indigo)}
+#spaceHud.warp .cap{box-shadow:0 0 0 1px rgba(124,128,255,.45),0 8px 30px rgba(94,92,230,.28)}
+#spaceHud.warp #sSpdL{color:#a9abff}
+@media (prefers-reduced-transparency:reduce){#spaceHud.warp .cap{box-shadow:0 0 0 1px #7c80ff}}
+
+/* ---------- Touch controls ---------- */
+#touch{position:fixed;inset:0;z-index:4;pointer-events:none}
+#stickZone{position:absolute;left:0;top:0;bottom:0;width:50%;pointer-events:auto}
+#stick{position:absolute;width:140px;height:140px;margin:-70px;border-radius:50%;pointer-events:none}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#tright{position:absolute;right:calc(16px + var(--sr));bottom:calc(16px + var(--sb));display:flex;gap:12px;align-items:flex-end;pointer-events:auto}
+.tcol{display:grid;gap:12px;justify-items:center}
+.tb{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;align-content:center;gap:2px;font-size:11px;font-weight:600;letter-spacing:.03em;touch-action:none;color:var(--label)}
+.tb.on{background:rgba(100,210,255,.38);color:#fff}
+#bOD{width:84px;height:84px;color:#d6d5ff}
+#bOD.ready{background:rgba(125,122,255,.42);box-shadow:inset 0 1px 0 var(--glass-edge),0 0 24px rgba(125,122,255,.55)}
+#thr{width:68px;height:236px;border-radius:34px;position:relative;overflow:hidden;touch-action:none}
+#thrFill{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(to top,rgba(100,210,255,.85),rgba(100,210,255,.45))}
+#thr span{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.06em;mix-blend-mode:difference}
+#mapBox{position:absolute;top:calc(64px + var(--st));right:calc(14px + var(--sr));width:168px;height:168px;border-radius:50%;padding:0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
+#mapBox canvas{width:100%;height:100%;display:block}
+#mapScale{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:600 10px/1 system-ui,-apple-system,sans-serif;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
+#apChip b{font-weight:600;color:var(--label)}
+#lookZone{position:absolute;left:50%;top:0;right:0;bottom:0;pointer-events:auto}
+.keys kbd.rebind{cursor:pointer;border:0;font:inherit;font:600 12px/24px system-ui,-apple-system,sans-serif}
+.keys kbd.rebind:hover{background:var(--fill)}
+.keys kbd.rebind.wait{background:var(--accent);color:#fff;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.keys kbd.rebind.wait{animation:none}}
+body.touch #mapBox{top:calc(64px + var(--st));width:132px;height:132px}
+@media (max-width:640px){#mapBox{width:112px;height:112px}}
+#bPause{position:fixed;top:calc(10px + var(--st));right:calc(12px + var(--sr));z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+
+/* ---------- Sheets ---------- */
+.ov{position:fixed;inset:0;z-index:8;display:flex;align-items:flex-end;justify-content:flex-start;
+  padding:calc(16px + var(--st)) calc(16px + var(--sr)) calc(16px + var(--sb)) calc(16px + var(--sl));pointer-events:none}
+.ov.dim{background:rgba(0,0,0,.35);pointer-events:auto;justify-content:center;align-items:center}
+.sheet{pointer-events:auto;width:min(460px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;border-radius:var(--r-lg);padding:24px;
+  background:var(--glass-strong);animation:materialize .5s var(--spring) both}
+.ov.dim .sheet{width:min(560px,100%)}
+@keyframes materialize{from{opacity:0;transform:translateY(14px) scale(.97);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0)}}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand .maker{margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:rgba(235,240,255,.62)}
+h1{margin:0;font-size:clamp(40px,6vw,52px);line-height:1;font-weight:700;letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--accent)}
+.lede{margin:8px 0 20px;color:var(--label2);font-size:15px;line-height:1.45;letter-spacing:-.005em}
+h2{font-size:13px;font-weight:600;letter-spacing:.02em;margin:22px 4px 8px;color:var(--label2)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.card{position:relative;height:88px;border-radius:var(--r-md);overflow:hidden;text-align:left;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:#1c1c1e center/cover;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.05) 70%)}
+.card b,.card span{position:relative}
+.card b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.card span{font-size:12px;color:var(--label2)}
+.card.sel{box-shadow:inset 0 0 0 2.5px var(--accent)}
+.card.sel::after{content:"";position:absolute;top:10px;right:10px;width:20px;height:20px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%2300131c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px}
+.primary{margin-top:20px;width:100%;height:54px;border-radius:var(--r-md);background:var(--accent);color:var(--on-accent);font-size:17px;font-weight:600;letter-spacing:-.01em}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--fill)}
+details{margin-top:14px}
+summary{list-style:none;cursor:pointer;color:var(--accent);font-size:15px;min-height:44px;display:flex;align-items:center;gap:6px}
+summary::-webkit-details-marker{display:none}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:14px;color:var(--label2);align-items:center}
+.link{background:none;border:0;padding:0;color:var(--accent);font:inherit;cursor:pointer}
+kbd{display:inline-block;min-width:26px;padding:0 6px;border-radius:6px;background:var(--fill2);color:var(--label);font:600 12px/24px system-ui,-apple-system,sans-serif;text-align:center;margin-right:3px}
+.note{font-size:13px;color:var(--label2);margin:8px 4px 0;line-height:1.45}
+.note a{color:var(--accent)}
+
+/* Inset grouped list */
+.group{border-radius:var(--r-md);background:rgba(118,118,128,.16);overflow:hidden}
+.rowi{min-height:48px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
+.rowi + .rowi{box-shadow:inset 0 .5px 0 var(--sep)}
+.rowi.col{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
+.rowi .val{color:var(--label2);font-size:15px}
+button.rowi{width:100%;text-align:left;color:var(--accent)}
+button.rowi.danger{color:var(--red)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
+.seg button{height:32px;border-radius:7px;font-size:13px;font-weight:500;color:var(--label);transition:background-color .2s}
+.seg button[aria-pressed=true]{background:rgba(99,99,102,.95);font-weight:600;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:16px;background:var(--fill2);position:relative;flex:none;margin:0;transition:background-color .25s}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .35s var(--spring)}
+.switch:checked{background:var(--green)}.switch:checked::after{transform:translateX(20px)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--fill2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;margin-top:-12px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--fill2)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:0}
+.field{width:100%;height:44px;border-radius:10px;border:0;background:var(--fill);padding:0 12px;font-size:16px;-webkit-user-select:text;user-select:text}
+.bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .2s}
+.sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.sheetHead h1{font-size:28px;letter-spacing:-.02em}
+
+#boot{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:#000;text-align:center}
+#boot p{color:var(--label2);font-size:15px}
+#sw{position:fixed;right:calc(12px + var(--sr));bottom:calc(6px + var(--sb));font-size:11px;color:var(--label3);z-index:2;pointer-events:none}
+
+/* Touch: thumbs own the bottom of the screen, so the HUD moves to the top */
+body.touch #hudBottom{top:calc(56px + var(--st));bottom:auto}
+body.touch #odSeq{top:calc(150px + var(--st))}
+body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ellipsis}
+/* Compact width: sheets become bottom sheets, HUD shows speed and altitude only */
+@media (max-width:720px){
+  .ov:not(.dim){padding:0}
+  .ov:not(.dim) .sheet{width:100%;border-radius:var(--r-lg) var(--r-lg) 0 0;max-height:78vh;padding-bottom:calc(24px + var(--sb))}
+  #hudBottom{width:calc(100% - 24px - var(--sl) - var(--sr));justify-content:space-between}
+  #capInst,#coord{display:none}
+  .cap{min-width:0;padding:8px 14px;border-radius:18px}.cap .big{font-size:26px}.cap .sub{font-size:12px;gap:8px}
+  #hudTop{max-width:calc(100% - 140px)}
+  #odSeq ol{flex-direction:column;gap:3px}.gpws{font-size:20px}
+}
+@media (max-height:520px){.inst svg{width:42px;height:42px}.cap .big{font-size:24px}#thr{height:170px}.tb{width:58px;height:58px}#bOD{width:70px;height:70px}}
+/* Accessibility preferences */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:opacity .2s!important}}
+@media (prefers-reduced-transparency:reduce){.glass,.sheet{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){.glass,.sheet{background:#000;box-shadow:inset 0 0 0 1.5px #fff}:root{--label2:rgba(255,255,255,.9)}}
+</style>
+</head>
+<body>
+<div id="globe"></div>
+<canvas id="space" class="hide"></canvas>
+<div id="slabels" class="hide"></div>
+<div id="credits"></div>
+<div id="sw"></div>
+
+<div id="hud" class="hide">
+  <canvas id="fhud" aria-hidden="true"></canvas>
+  <div id="coord" class="num"><b id="coordA"></b><span id="coordB"></span></div>
+  <div id="navCap" class="cap glass num">
+    <div class="pl" id="plName">EARTH</div>
+    <div class="row hide" id="orbRow"><span>AP <b id="ap">0</b></span><span>PE <b id="pe">0</b></span></div>
+    <div class="row hide" id="tgtRow"><svg id="tgtArrow" viewBox="-8 -8 16 16"><path d="M0 -7 L5 5 L0 2 L-5 5Z" fill="var(--accent)"/></svg><span><b id="tgtD">0</b></span><span id="tgtN"></span></div>
+  </div>
+  <div id="hudTop">
+    <span id="mode" class="chip glass"><i></i><span>CRUISE</span></span>
+    <span id="eng" class="chip glass eng"><i></i><span>TURBOFAN</span></span>
+    <span id="gearP" class="chip glass"><i></i><span>GEAR UP</span></span>
+    <span id="heat" class="chip glass warn hide"><i></i><span class="num"></span></span>
+    <span id="cd" class="chip glass warn hide"><i></i><span class="num"></span></span>
+    <span id="apChip" class="chip glass good hide"><i></i><span class="num"></span></span>
+    <span id="faChip" class="chip glass hide"><i></i><span>FA</span></span>
+    <span id="threat" class="chip glass bad hide"><i></i><span class="num"></span></span>
+    <span id="netst" class="chip glass hide"><i></i><span>오프라인</span></span>
+  </div>
+  <div id="odSeq" class="cap glass hide" role="status" aria-live="polite">
+    <div class="lbl">TBCC 모드 전환</div>
+    <ol><li>흡입구 전환</li><li>램제트 점화</li><li>스크램제트 연소</li><li>오버드라이브 점화</li></ol>
+    <div class="bar"><i id="odBar"></i></div>
+  </div>
+  <div id="gpwsBox" class="gpws hide" role="alert"></div>
+  <div id="mapBox" class="glass hide" aria-label="지도"><canvas id="map"></canvas><span id="mapScale" class="num"></span></div>
+  <div id="spaceHud" class="hide">
+    <canvas id="sOverlay" aria-hidden="true"></canvas>
+    <div id="spaceBottom">
+      <div class="cap glass num" id="sSpd"><div class="lbl" id="sSpdL">Speed</div><div class="big"><span id="sV">0</span><small id="sVU">m/s</small></div><div class="sub"><span id="sVS"></span></div></div>
+      <div class="cap glass" id="sMid"><div class="inst"><svg viewBox="-30 -30 60 60"><circle r="26" class="ring"/><circle id="sThrArc" r="26" class="arc" transform="rotate(-90)" pathLength="100" stroke-dasharray="0 100"/><text id="sThrTxt" y="4" class="num">0</text></svg><span id="sThrL">THR</span></div></div>
+      <div class="cap glass num" id="sAlt"><div class="lbl" id="sAltL">Altitude</div><div class="big"><span id="sA">0</span><small id="sAU">km</small></div><div class="sub"><span id="sAS"></span></div></div>
+    </div>
+  </div>
+  <div id="hudBottom">
+    <div class="cap glass num" id="capSpd">
+      <div class="lbl">Speed</div>
+      <div class="big"><span id="kmh">0</span><small>km/h</small></div>
+      <div class="sub"><span>Mach <b id="mach">0.00</b></span><span>G <b id="gl">1.0</b></span><span id="aoaS">AoA <b id="aoa">0</b>°</span></div>
+    </div>
+    <div class="cap glass" id="capInst">
+      <div class="inst"><svg viewBox="-30 -30 60 60"><circle r="26" class="ring"/><circle id="thrArc" r="26" class="arc" transform="rotate(-90)" pathLength="100" stroke-dasharray="0 100"/><text id="thrTxt" y="4" class="num">0</text></svg>THR</div>
+      <div class="inst"><svg viewBox="-30 -30 60 60"><defs><clipPath id="clip"><circle r="25"/></clipPath></defs><g clip-path="url(#clip)"><g id="att"><rect x="-70" y="-90" width="140" height="90" class="sky"/><rect x="-70" y="0" width="140" height="90" class="gnd"/><line x1="-70" x2="70" class="hz"/><line x1="-9" x2="9" y1="-12" y2="-12" class="lad"/><line x1="-9" x2="9" y1="12" y2="12" class="lad"/></g></g><circle r="26" class="ring" style="fill:none"/><path d="M-15 0h8l7 5 7-5h8" class="wing"/></svg><span id="bank" class="num">0°</span></div>
+      <div class="inst"><svg viewBox="-30 -30 60 60"><circle r="26" class="ring"/><text y="-15" style="font-size:9px;fill:var(--label2)">N</text><g id="hdgG"><path d="M0 -23 L4.5 -12 L-4.5 -12Z" fill="var(--accent)"/></g><circle r="2.5" fill="#fff"/></svg><span id="hdg" class="num">000°</span></div>
+    </div>
+    <div class="cap glass num" id="capAlt">
+      <div class="lbl">Altitude</div>
+      <div class="big"><span id="ralt">0</span><small>m</small></div>
+      <div class="sub"><span>ALT <b id="alt">0</b></span><span id="vs">0 m/s</span></div>
+    </div>
+  </div>
+</div>
+
+<div id="aim" class="hide" aria-hidden="true"><div id="aimDot"></div></div>
+<div id="touch" class="hide">
+  <div id="lookZone"></div>
+  <div id="stickZone"></div>
+  <div id="stick" class="glass hide"><div id="knob"></div></div>
+  <div id="tright">
+    <div class="tcol">
+      <button class="tb glass" id="bGear" aria-label="랜딩 기어"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M12 3v6"/></svg>GEAR</button>
+      <button class="tb glass" id="bBrake" aria-label="브레이크"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8 12h8"/></svg>BRAKE</button>
+      <button class="tb glass" id="bHover" aria-label="수직 이착륙"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v10M7 9l5 5 5-5M5 20h14"/></svg>VTOL</button>
+    </div>
+    <div class="tcol">
+      <button class="tb glass" id="bAP" aria-label="오토파일럿"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="4"/></svg>AP</button>
+      <button class="tb glass" id="bTgt" aria-label="목표 고르기"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>TARGET</button>
+      <button class="tb glass" id="bFire" aria-label="미사일 발사"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 5v9l-3 2-3-2V7z"/><path d="M9 14l-3 4M15 14l3 4M12 18v4"/></svg>MSL</button>
+      <button class="tb glass" id="bEject" aria-label="비상 탈출, 두 번 누르기"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M6 21h12"/></svg>EJECT</button>
+      <button class="tb glass" id="bView" aria-label="시점 바꾸기"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>VIEW</button>
+    </div>
+    <div class="tcol">
+      <button class="tb glass" id="bOD" aria-label="오버드라이브"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="bODt">OVERDRIVE</span></button>
+      <div id="thr" class="glass" role="slider" aria-label="스로틀"><div id="thrFill"></div><div id="thrAB"></div><span>THR</span></div>
+    </div>
+  </div>
+</div>
+<button id="bPause" class="glass press hide" aria-label="일시 정지"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+<div id="toast" class="glass"></div>
+
+<div id="start" class="ov hide">
+  <div class="sheet glass">
+    <div class="brand"><h1>창<em>공</em></h1><p class="maker">창공 다이나믹스</p></div>
+    <p class="lede">활주로에서 이륙해 우주로, 초광속으로 달과 화성까지. 실제 지형 위에 착륙하고, 인터넷 없이도 날 수 있어요.</p>
+    <h2>도시</h2>
+    <div class="grid" id="presetsCity"></div>
+    <h2>자연 · 공항</h2>
+    <div class="grid" id="presets"></div>
+    <h2>우주 · 달 · 화성</h2>
+    <div class="grid" id="presetsSpace"></div>
+    <button class="primary press" id="goBtn">출격</button>
+    <details id="howto">
+      <summary><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="m9 6 6 6-6 6"/></svg>조작법</summary>
+      <div class="keys" id="helpKeys"></div>
+      <p class="note" id="keysNote">키를 눌러 다른 키로 바꿀 수 있어요. 키를 누른 다음 원하는 키를 누르세요 (Esc 취소, Delete 지우기). <button class="link" id="keysReset" type="button">기본값으로</button></p>
+      <div class="keys hide" id="helpTouch">
+        <span>왼쪽 화면</span><span>끌어서 조종</span>
+        <span>THR 막대</span><span>스로틀</span>
+        <span>GEAR · BRAKE</span><span>랜딩 기어 · 브레이크</span>
+        <span>OVERDRIVE · FTL</span><span>빛날 때 누르기 (우주에서는 초광속)</span>
+        <span>VTOL</span><span>수직 이착륙 · 달과 화성 착륙</span>
+        <span>AP · VIEW</span><span>오토파일럿 · 3인칭/조종석 시점</span>
+        <span>오른쪽 화면</span><span>끌어서 둘러보기 (설정에서 켜기)</span>
+      </div>
+      <p class="note">착륙: 기어를 내리고 470 km/h 이하, 초당 7 m 이하로 내려앉으세요. 달과 화성에선 VTOL로 천천히 내려가면 돼요. 바다에는 착륙할 수 없어요.</p>
+      <p class="note">우주: 스로틀을 끝까지 올리고 기수를 들면 스크램제트와 핵융합 로켓으로 대기권을 벗어나요. 우주에서는 로켓이 자동으로 켜지고, 비행 보조(FA)가 기수 방향으로 날게 해줘요. X로 끄면 순수 궤도 비행이에요.</p>
+      <p class="note">오토파일럿(Y): 지금 고도·방향·속도를 붙잡아요. 켜진 동안 W/S는 목표 고도, A/D는 목표 방향, 스로틀 키는 목표 속도를 바꿔요.</p>
+    </details>
+    <p class="note" id="installHint"></p>
+  </div>
+</div>
+
+<div id="menu" class="ov dim hide">
+  <div class="sheet glass" role="dialog" aria-label="설정">
+    <div class="sheetHead"><h1>일시 정지</h1><button class="round press" id="resumeX" aria-label="닫기"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <div class="group" style="margin-top:14px">
+      <button class="rowi" id="resume">계속 비행</button>
+      <button class="rowi" id="leaveSpaceBtn" hidden>우주 → 행성 지형으로 복귀</button>
+      <button class="rowi" id="toStart">출발지 바꾸기</button>
+    </div>
+
+    <h2>화면</h2>
+    <div class="group">
+      <div class="rowi col"><span>위성사진</span><div class="seg" id="sImg"></div></div>
+      <div class="rowi col"><span>시간</span><div class="seg" id="sTod"></div></div>
+      <div class="rowi col"><span>그래픽</span><div class="seg" id="sQ"></div></div>
+      <div class="rowi col"><span>HUD</span><div class="seg" id="sHud"></div></div>
+      <div class="rowi col"><span>시점</span><div class="seg" id="sView"></div></div>
+      <div class="rowi"><span>3인칭 수평 유지 (켜면 하늘이 늘 위 · 루프 땐 카메라가 돌아 따라가요)</span><input type="checkbox" class="switch" id="sLevel"></div>
+      <div class="rowi"><span>주변 둘러보기 (오른쪽 마우스 · V · 오른쪽 화면 드래그)</span><input type="checkbox" class="switch" id="sLook"></div>
+      <div class="rowi"><span>지도</span><input type="checkbox" class="switch" id="sMap"></div>
+      <div class="rowi"><span>터치 버튼 표시 (끄면 화면이 깨끗해요 · 키보드나 게임패드로 조종)</span><input type="checkbox" class="switch" id="sTouchUi"></div>
+    </div>
+    <p class="note">고해상도는 인터넷이 될 때 Esri 위성사진(달·화성은 NASA Trek)을 받아와요. 인터넷이 없으면 앱에 든 사진을 써요.</p>
+
+    <h2>3D 건물</h2>
+    <div class="group">
+      <div class="rowi"><span>OpenStreetMap 3D 건물 (부딪히면 충돌, 옥상 착륙 가능)</span><input type="checkbox" class="switch" id="sOsm"></div>
+    </div>
+    <p class="note">인터넷이 될 때 주변 1–3 km의 건물을 OpenStreetMap에서 받아와 높이대로 세워요. 한 번 지나간 곳은 저장돼 오프라인에서도 보여요. Google 3D 도시를 켜면 그쪽 건물을 써요.</p>
+
+    <h2>Google 3D 도시</h2>
+    <div class="group">
+      <div class="rowi"><span>실사 3D 건물과 지형</span><input type="checkbox" class="switch" id="sPhoto" aria-label="Google 3D 도시"></div>
+      <div class="rowi col"><input class="field" id="sKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Google Maps API 키"></div>
+    </div>
+    <p class="note" id="photoNote">Google Earth와 같은 3D 도시를 보려면 내 Google Maps API 키(Map Tiles API 사용)가 필요해요. 키는 이 기기에만 저장돼요. 인터넷이 될 때만 보이고, 오프라인 저장은 되지 않아요. <a id="keyHelp" target="_blank" rel="noopener">키 만드는 법</a></p>
+
+    <h2>조종</h2>
+    <div class="group">
+      <div class="rowi col"><span>감도</span><input id="sSens" type="range" min="0.5" max="2" step="0.1" aria-label="조종 감도"></div>
+      <div class="rowi"><span>상하 반전</span><input type="checkbox" class="switch" id="sInv"></div>
+      <div class="rowi"><span>마우스로 조종</span><input type="checkbox" class="switch" id="sMouse"></div>
+      <div class="rowi"><span>OVERDRIVE 쿨다운</span><input type="checkbox" class="switch" id="sCool"></div>
+      <div class="rowi"><span>소리</span><input type="checkbox" class="switch" id="sSound"></div>
+      <div class="rowi"><span>GPWS 경고음</span><input type="checkbox" class="switch" id="sGpws"></div>
+      <div class="rowi col"><span>경고 음성</span><div class="seg" id="sVoice"></div></div>
+      <div class="rowi"><span>고도 콜아웃</span><input type="checkbox" class="switch" id="sCall"></div>
+    </div>
+
+    <h2>조작키</h2>
+    <div class="group"><div class="rowi col"><div class="keys" id="keyList"></div></div></div>
+    <p class="note">키를 눌러 다른 키로 바꿀 수 있어요. <button class="link" id="keysReset2" type="button">기본값으로</button></p>
+
+    <h2>오프라인</h2>
+    <div class="group">
+      <button class="rowi" id="saveArea">이 지역 저장 (반경 40 km)</button>
+      <div class="rowi col"><div class="bar"><i id="saveBar"></i></div><span class="note" id="saveNote" style="margin:0"></span></div>
+      <button class="rowi danger" id="clearArea">저장한 지역 지우기</button>
+    </div>
+    <p class="note">지구 전체와 출발지 주변의 지형·위성사진은 앱에 들어 있어요. 저장하면 지금 있는 지역도 인터넷 없이 자세히 보여요.</p>
+
+    <h2>출처</h2>
+    <p class="note" id="creditList"></p>
+    <p class="note" id="appVer"></p>
+  </div>
+</div>
+
+<canvas id="warp"></canvas>
+<div id="ftl" class="ov dim hide">
+  <div class="sheet glass" id="ftlSheet" role="dialog" aria-label="목표 고르기">
+    <div class="sheetHead"><h1>초광속 점프</h1><button class="round press" id="ftlX" aria-label="닫기"><svg class="i" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p class="note" id="ftlNote" style="margin:6px 4px 14px">목적지 궤도에 도착하면 착륙 지점 위를 지나가요. VTOL(H)을 켜면 하강 유도가 속도를 줄이며 내려가요.</p>
+    <div id="findBox" class="hide">
+      <label class="find glass"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><input id="findQ" type="search" placeholder="도시, 동네, 주소, 장소 이름" autocomplete="off" enterkeyhint="search" aria-label="위치 검색"></label>
+      <p class="note" id="findNote"></p>
+      <div class="group" id="findList"></div>
+    </div>
+    <div class="group" id="ftlList"></div>
+  </div>
+</div>
+
+<div id="boot"><div><h1>창<em>공</em></h1><p id="bootMsg">지구를 불러오는 중…</p></div></div>
+
+<script>window.CESIUM_BASE_URL = './cesium/';</script>
+<script src="cesium/Cesium.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
