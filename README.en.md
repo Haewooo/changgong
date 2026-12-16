@@ -76,4 +76,5 @@ This repository holds only the built app files for deployment, served with GitHu
 - Runways: OurAirports (public domain)
 - GPWS recordings: streamed at run time from the GeoFS community collections (tylerbmusic, ISA1716) and not included in the app. Phrases without a recording use voices made with Kokoro TTS.
 - Airframe: "Emerald Horizon Rising", a model made with Meshy (CC BY 4.0)
+- Ejection seat and pilot: a model made by the project author with Meshy
 - Google 3D cities turn on only with your own Google Maps key and are never stored offline, as its terms require.
