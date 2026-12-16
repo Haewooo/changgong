@@ -289,14 +289,12 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 
 @font-face{font-family:'Orbit Logo';src:url(fonts/orbit-logo.woff2) format('woff2');font-display:block;font-weight:300;unicode-range:U+CC3D,U+ACF5,U+C0B0,U+C5C5}
 @font-face{font-family:'Orbitron Logo';src:url(fonts/orbitron-logo.woff2) format('woff2');font-weight:400 900;font-display:block}
-.brand{display:flex;align-items:center;justify-content:flex-start;gap:16px}
-.brand .mark{height:56px;width:auto;flex:none;filter:drop-shadow(0 6px 16px rgba(0,0,0,.5))}
-.brand .lockup{font-size:clamp(28px,3.4vw,34px)}
-.brand .tagline{margin-top:9px;font-size:9.5px;letter-spacing:.26em}
-#start{background:radial-gradient(120% 90% at 62% 50%,transparent 45%,rgba(0,0,0,.42) 100%)}
-#start .sheet{border:1px solid rgba(255,255,255,.08)}
-#start .tele.l{left:auto;right:calc(46px + var(--sr));top:calc(26px + var(--st));bottom:auto}
-#boot .mark,.brand .mark{-webkit-filter:grayscale(1) brightness(1.15);filter:grayscale(1) brightness(1.15) drop-shadow(0 8px 22px rgba(0,0,0,.5))}
+.brand{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.brand h1{font-family:'CG Latin',system-ui,sans-serif;font-weight:300;letter-spacing:.01em;font-size:clamp(38px,5.2vw,46px);white-space:nowrap;flex:none}
+.brand h1 em{font-style:normal;background:linear-gradient(180deg,#e9fbff,#64d2ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand .maker{margin:0;text-align:right;line-height:1.5;font-family:'CG Latin',system-ui,sans-serif;font-weight:300;letter-spacing:.08em;font-size:12px;color:#cfe9ff;white-space:nowrap}
+.brand .maker span{display:block;font-weight:600;font-size:10px;letter-spacing:.24em;text-transform:uppercase;margin-right:-.24em}
+#boot .mark{-webkit-filter:grayscale(1) brightness(1.15);filter:grayscale(1) brightness(1.15) drop-shadow(0 8px 22px rgba(0,0,0,.5))}
 /* ---- Intro: a HUD frame, the lockup, real loading progress ---- */
 @font-face{font-family:'CG Display';src:url(fonts/gothic-logo-700.woff2) format('woff2');font-weight:700;font-display:block;unicode-range:U+CC3D,U+ACF5,U+C0B0,U+C5C5}
 @font-face{font-family:'CG Latin';src:url(fonts/inter-logo.woff2) format('woff2');font-weight:300 700;font-display:swap}
@@ -456,11 +454,8 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 <div id="toast" class="glass"></div>
 
 <div id="start" class="ov hide">
-  <div class="hudframe"><i></i><i></i><i></i><i></i></div>
-  <p class="tele l"><img src="brand/logo.svg" alt="">Changgong Industries // Simulation Ops <b id="startRel"></b></p>
-  <p class="tele r" id="startTele"></p>
   <div class="sheet glass">
-    <div class="brand"><img class="mark" src="brand/logo.svg" alt=""><div><h1 class="lockup"><span class="ko">창공</span><i class="div"></i><span class="en">INDUSTRIES</span></h1></div></div>
+    <div class="brand"><h1><img class="mark" src="brand/logo.svg" alt="">Chang<em>gong</em></h1><p class="maker">Changgong <span>Industries</span></p></div>
     <p class="ver num" id="startVer"></p>
     <p class="lede">창공 Industries의 차세대 극초음속 항공우주기. 활주로 이륙부터 궤도 진입, 초광속 항행, 달·화성 착륙까지 단일 기체로 수행합니다. 실측 지형 데이터 기반, 오프라인 운용 지원.</p>
     <h2>도시</h2>
