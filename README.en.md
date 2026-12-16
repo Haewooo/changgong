@@ -9,7 +9,6 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 
 - **Live:** https://haewooo.github.io/changgong/
 - **Install:** on iPad, open it in Safari and choose "Add to Home Screen". On a laptop, choose "Install app" in the Chrome or Edge address bar.
-- **Developer:** 창공 Industries
 
 ---
 

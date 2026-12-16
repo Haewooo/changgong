@@ -9,7 +9,6 @@
 
 - **운용 주소:** https://haewooo.github.io/changgong/
 - **설치:** iPad는 Safari에서 "홈 화면에 추가", 노트북은 Chrome/Edge 주소창의 "앱 설치"를 선택하십시오.
-- **개발:** 창공 Industries
 
 ---
 
