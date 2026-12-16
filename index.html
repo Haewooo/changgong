@@ -177,6 +177,11 @@ body.space #hud.warp .arc{stroke:var(--indigo)}
 #thr span{position:absolute;left:0;right:0;top:14px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.06em;mix-blend-mode:difference}
 #mapBox{position:absolute;top:calc(64px + var(--st));right:calc(14px + var(--sr));width:168px;height:168px;border-radius:50%;padding:0;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.18)}
 #mapBox canvas{width:100%;height:100%;display:block}
+#mapBox::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;will-change:transform;
+  background:conic-gradient(from 0deg,rgba(93,255,155,0) 0deg 290deg,rgba(93,255,155,.06) 320deg,rgba(93,255,155,.26) 358.5deg,rgba(150,255,190,.95) 359.2deg 360deg);
+  animation:radar 4s linear infinite}
+@keyframes radar{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#mapBox::after{animation:none;opacity:0}}
 #mapScale{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font:600 10px/1 system-ui,-apple-system,sans-serif;color:#fff;text-shadow:0 1px 2px #000;pointer-events:none}
 #apChip b{font-weight:600;color:var(--label)}
 #lookZone{position:absolute;left:50%;top:0;right:0;bottom:0;pointer-events:auto}
