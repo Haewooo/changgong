@@ -248,12 +248,13 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .sheetHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
 .sheetHead h1{font-size:28px;letter-spacing:-.02em}
 
-@font-face{font-family:'Orbit Logo';src:url(fonts/orbit-logo.woff2) format('woff2');font-display:block;unicode-range:U+CC3D,U+ACF5}
+@font-face{font-family:'Orbit Logo';src:url(fonts/orbit-logo.woff2) format('woff2');font-display:block;unicode-range:U+CC3D,U+ACF5,U+C0B0,U+C5C5}
 @font-face{font-family:'Orbitron Logo';src:url(fonts/orbitron-logo.woff2) format('woff2');font-weight:400 900;font-display:block}
 .brand h1{font-family:'Orbit Logo',system-ui,sans-serif;font-weight:400;letter-spacing:.06em;font-size:clamp(44px,6.6vw,58px);white-space:nowrap;flex:none}
 .brand .maker{text-align:right;line-height:1.5;max-width:12em}
 .brand h1 em{background:linear-gradient(180deg,#e9fbff,#64d2ff 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand .maker{font-family:'Orbitron Logo',system-ui,sans-serif;font-weight:500;letter-spacing:.16em;text-transform:uppercase;font-size:10.5px!important}
+.brand .maker{font-family:'Orbit Logo','Orbitron Logo',system-ui,sans-serif;font-weight:400;letter-spacing:.12em;font-size:13px!important;color:#cfe9ff!important;white-space:nowrap}
+.brand .maker span{font-family:'Orbitron Logo',system-ui,sans-serif;font-weight:600;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;margin-left:.2em}
 /* ---- Intro: horizon, a streak of light, then the wordmark ---- */
 #boot{position:fixed;inset:0;z-index:9;display:grid;place-items:center;background:radial-gradient(120% 80% at 50% 120%,#0b1a33 0%,#03060c 55%,#000 100%);text-align:center;overflow:hidden;transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
 #boot.out{opacity:0;transform:scale(1.08);pointer-events:none}
@@ -270,7 +271,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 #boot .wm{margin:18px 0 0;font-family:'Orbit Logo',system-ui,sans-serif;font-weight:400;font-size:clamp(64px,13vw,132px);line-height:1;letter-spacing:.9em;margin-right:-.9em;
   background:linear-gradient(180deg,#ffffff 10%,#bfefff 55%,#64d2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:blur(14px) drop-shadow(0 0 0 #64d2ff00);opacity:0;animation:wordIn 1.5s 1.25s cubic-bezier(.16,.84,.24,1) forwards}
-#boot .sub{margin-top:18px;font-family:'Orbitron Logo',system-ui,sans-serif;font-weight:500;font-size:clamp(10px,1.4vw,13px);letter-spacing:.72em;margin-right:-.72em;color:#cfe9ff;text-transform:uppercase;opacity:0;animation:fadeUp 1s 2.1s ease forwards}
+#boot .sub{margin-top:20px;font-family:'Orbitron Logo',system-ui,sans-serif;font-weight:600;font-size:clamp(12px,1.7vw,16px);letter-spacing:.82em;margin-right:-.82em;color:#cfe9ff;text-transform:uppercase;opacity:0;animation:fadeUp 1s 2.1s ease forwards}
 #boot p{position:absolute;bottom:9vh;left:0;right:0;margin:0;color:#9fb4cc;font-size:13px;letter-spacing:.04em;opacity:0;animation:fadeIn .8s 2.5s ease forwards}
 #boot p::after{content:'';display:block;margin:12px auto 0;width:120px;height:1px;background:linear-gradient(90deg,transparent,#64d2ff,transparent);background-size:200% 100%;animation:scan 1.6s linear infinite}
 @keyframes starsIn{to{opacity:1}}
@@ -395,7 +396,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 
 <div id="start" class="ov hide">
   <div class="sheet glass">
-    <div class="brand"><h1><img class="mark" src="brand/logo.svg" alt="">창<em>공</em></h1><p class="maker">Changgong Industries Co., Ltd.</p></div>
+    <div class="brand"><h1><img class="mark" src="brand/logo.svg" alt="">창<em>공</em></h1><p class="maker">창공 <span>Industries</span></p></div>
     <p class="lede">활주로에서 이륙해 우주로, 초광속으로 달과 화성까지. 실제 지형 위에 착륙하고, 인터넷 없이도 날 수 있어요.</p>
     <h2>도시</h2>
     <div class="grid" id="presetsCity"></div>
@@ -508,7 +509,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 </div>
 
 <div id="boot"><div class="stars"></div><div class="glow"></div><div class="horizon"></div><div class="streak"></div>
-  <div class="lock"><img class="mark" src="brand/logo.svg" alt=""><h1 class="wm">창공</h1><div class="sub">Changgong Industries</div></div>
+  <div class="lock"><img class="mark" src="brand/logo.svg" alt=""><h1 class="wm">창공</h1><div class="sub">Industries</div></div>
   <p id="bootMsg">지구를 불러오는 중…</p></div>
 
 <script>window.CESIUM_BASE_URL = './cesium/';</script>

@@ -8,7 +8,7 @@
 
 **플레이:** https://haewooo.github.io/changgong/
 
-만든 곳: Changgong Industries Co., Ltd.
+만든 곳: 창공 Industries
 
 ---
 
