@@ -17,7 +17,7 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 - **Measured Earth**: fly over real satellite imagery and terrain elevation. There are no boundaries, and the administrative area below you is shown at the top left of the screen.
 - **Takeoff and landing**: take off from the Gimpo runway. Lower the landing gear and approach below the landing speed to touch down anywhere on land.
 - **Vertical takeoff and landing (VTOL)**: press H to lift straight off a runway or any terrain, hover, and set down vertically. On the Moon and Mars, turn on descent guidance in orbit and come down slowly to land.
-- **Combined propulsion (TBCC)**: turbofan, afterburner, ramjet and scramjet switch automatically with speed and air density, and a fusion rocket takes over at high altitude. There is no altitude limit.
+- **Combined propulsion (TBCC)**: turbofan, afterburner, ramjet and scramjet switch automatically with speed and air density, and an antimatter drive takes over at high altitude. There is no altitude limit.
 - **Warp boost**: ignites the scramjets in stages for maximum thrust. The cooldown can be turned off in Settings.
 - **Retro thrusters**: where the air is too thin for the airbrake (high altitude, Mars, the Moon), B fires forward-facing nozzles by the nose to slow down.
 - **Airframe buffet**: the airframe shakes as it really would from transonic shocks, flow separation near the stall, the landing gear and airbrake, and fast low-level flight, carried through sound and gamepad rumble. It can be turned off in Settings.
@@ -41,7 +41,7 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 | Space / E | Throttle up (afterburner above 100%) |
 | Shift / Q | Throttle down |
 | R | Warp boost (warp in space) |
-| N | Switch to the fusion rocket manually |
+| N | Switch to the antimatter drive manually |
 | G | Landing gear |
 | B | Brake · airbrake · retro thrusters (high altitude, Mars, space) |
 | H | Vertical takeoff and landing (VTOL) |
