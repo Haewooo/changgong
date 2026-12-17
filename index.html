@@ -89,6 +89,10 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #singul.full .lbl{color:#fff}
 #singul.busy .arc,#singul.busy .swirl{stroke:var(--label3);filter:none}
 #singul.busy .lbl{color:var(--label3)}
+#singul .abort{fill:none;stroke:var(--yellow);stroke-width:5.5;filter:drop-shadow(0 0 4px rgba(255,214,10,.65))}
+#singul.abort{animation:materialize .38s var(--spring) both;box-shadow:0 0 0 1.5px rgba(255,214,10,.55)}
+#singul.abort .arc{stroke:rgba(255,255,255,.55);filter:none}
+#singul.abort .lbl{color:var(--yellow)}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes sgPulse{0%,100%{box-shadow:inset 0 1px 0 var(--glass-edge),0 0 0 1px rgba(124,128,255,.45),0 8px 30px rgba(94,92,230,.28)}50%{box-shadow:inset 0 1px 0 var(--glass-edge),0 0 0 1.5px rgba(160,158,255,.85),0 8px 44px rgba(94,92,230,.6)}}
 @media (prefers-reduced-motion:reduce){#singul .swirl{animation:none}#singul.full{animation:none;box-shadow:0 0 0 1.5px #7c80ff}}
@@ -439,6 +443,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     <span id="mode" class="chip glass"><i></i><span>CRUISE</span></span>
     <span id="eng" class="chip glass eng"><i></i><span>TURBOFAN</span></span>
     <span id="gearP" class="chip glass"><i></i><span>GEAR UP</span></span>
+    <span id="wbub" class="chip glass od hide"><i></i><span class="num"></span></span>
     <span id="heat" class="chip glass warn hide"><i></i><span class="num"></span></span>
     <span id="cd" class="chip glass warn hide"><i></i><span class="num"></span></span>
     <span id="apChip" class="chip glass good hide"><i></i><span class="num"></span></span>
@@ -456,6 +461,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <circle r="34" class="ring"/>
       <circle r="38.5" class="ticks" pathLength="120" stroke-dasharray="0.7 9.3" transform="rotate(-90.4)"/>
       <circle id="sgArc" r="34" class="arc" transform="rotate(-90)" pathLength="100" stroke-dasharray="0 100"/>
+      <circle id="sgAb" r="34" class="abort" transform="rotate(-90) scale(1 -1)" pathLength="100" stroke-dasharray="0 100"/>
       <line x1="0" y1="29" x2="0" y2="39" class="mid"/>
       <circle id="sgSwirl" r="20" class="swirl"/>
       <circle id="sgHalo" r="10" class="halo"/>
