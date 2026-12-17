@@ -40,7 +40,7 @@ It runs on measured satellite imagery and terrain elevation data, and after the 
 | Mouse | Fly (toggle with M) |
 | Space | Throttle up (afterburner above 100%) |
 | Shift / Q | Throttle down |
-| E | Plasma shield on/off |
+| E | Warp bubble on/off |
 | R | Warp boost (warp in space) |
 | N | Switch to the antimatter drive manually |
 | G | Landing gear |
