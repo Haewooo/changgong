@@ -190,7 +190,8 @@ body.space #navCap{display:none}
 #spaceBottom{position:absolute;left:50%;bottom:calc(18px + var(--sb));transform:translateX(-50%);display:flex;gap:10px;align-items:stretch}
 #sSpd{text-align:right;justify-items:end}
 #sMid{display:flex;align-items:center;padding:10px 14px}
-body.space #hudBottom,body.space #gearP,body.space #coord,body.space #mapBox,body.space #bGear,body.space #bHover{display:none!important}
+body.space #hudBottom,body.space #gearP,body.space #coord,body.space #mapBox,body.space #bGear,body.space #bHover,body.space #bRocket{display:none!important}
+#bRocket{display:none}
 body:not(.space) #bTgt{display:none}
 body.fhud #spaceBottom{display:none}
 body.space #hud.warp .arc{stroke:var(--indigo)}
@@ -411,6 +412,45 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   #odSeq ol{flex-direction:column;gap:3px}.gpws{font-size:20px}
 }
 @media (max-height:520px){.inst svg{width:42px;height:42px}.cap .big{font-size:24px}#thr{height:170px}.tb{width:58px;height:58px}#bOD{width:70px;height:70px}}
+/* Phones: the controls fold into one compact block under the right thumb, so
+   the HUD, the aircraft and the left-thumb stick area stay clear. The fighter
+   HUD measures these buttons and moves its tapes and heading scale off them
+   (main.js measureAvoid, same queries). Tablets and desktops keep the layout above. */
+@media (pointer:coarse) and (max-width:599px) and (orientation:portrait),(pointer:coarse) and (max-height:599px) and (orientation:landscape){
+  #tright{display:grid;gap:6px;pointer-events:none;align-items:center;justify-items:center}
+  #tright .tcol{display:contents}
+  #tright .tb,#tright #thr{pointer-events:auto}
+  body:not(.space) #tright #bRocket{display:grid}
+  #tright .tb,#tright #bOD{width:44px;height:44px;font-size:8.5px;letter-spacing:.02em;gap:1px;line-height:1.05}
+  #tright .tb svg.i{width:17px;height:17px}
+  #tright #bODt{font-size:8px;letter-spacing:0}
+  #tright #thr{width:52px;height:auto;align-self:stretch;border-radius:26px}
+  /* rarely used buttons, furthest from the thumb first */
+  #bEject{order:1}#bView{order:2}#bGear{order:3}#bHover{order:4}#bAP{order:5}#bTgt{order:6}#bRocket{order:6}
+  #hudTop{gap:4px}
+  #hudTop .chip{height:24px;padding:0 8px;font-size:10px;gap:5px;min-width:0;flex-shrink:1}
+  #hudTop .chip span{overflow:hidden;text-overflow:ellipsis}
+  body.touch #spaceBottom{top:calc(56px + var(--st));bottom:auto}
+}
+/* Phone portrait: 3x3 buttons beside a full-height throttle, bottom right */
+@media (pointer:coarse) and (max-width:599px) and (orientation:portrait){
+  #tright{right:calc(12px + var(--sr));bottom:calc(10px + var(--sb));grid-template-columns:repeat(3,44px) 52px;grid-template-rows:repeat(3,44px)}
+  #bBrake{grid-area:3/1}#bOD{grid-area:3/2}#bFire{grid-area:3/3}
+  #thr{grid-area:1/4/4/5}
+  #hudTop{left:calc(12px + var(--sl));transform:none;max-width:calc(100% - 76px - var(--sl) - var(--sr))}
+}
+/* Phone landscape: throttle at the right edge, warp, missile and brake beside it,
+   the rarely used buttons in one small row along the bottom */
+@media (pointer:coarse) and (max-height:599px) and (orientation:landscape){
+  #tright{right:calc(10px + var(--sr));bottom:calc(8px + var(--sb));grid-template-columns:repeat(6,38px) 4px 44px 48px;grid-template-rows:repeat(3,44px);column-gap:6px;row-gap:8px}
+  #bOD{grid-area:1/8}#bFire{grid-area:2/8}#bBrake{grid-area:3/8}
+  #thr{grid-area:1/9/4/10}
+  #tright #thr{width:48px;border-radius:24px}
+  #bEject,#bView,#bGear,#bHover,#bAP,#bTgt,#bRocket{grid-row:3}
+  #tright #bEject,#tright #bView,#tright #bGear,#tright #bHover,#tright #bAP,#tright #bTgt,#tright #bRocket{width:38px;height:38px;font-size:7.5px}
+  #tright #bEject svg.i,#tright #bView svg.i,#tright #bGear svg.i,#tright #bHover svg.i,#tright #bAP svg.i,#tright #bTgt svg.i,#tright #bRocket svg.i{width:15px;height:15px}
+  #mapBox{width:108px!important;height:108px!important}
+}
 /* Accessibility preferences */
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:opacity .2s!important}}
 @media (prefers-reduced-transparency:reduce){.glass,.sheet{background:#1c1c1e;-webkit-backdrop-filter:none;backdrop-filter:none}}
@@ -515,6 +555,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     </div>
     <div class="tcol">
       <button class="tb glass" id="bAP" aria-label="오토파일럿"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="4"/></svg>AP</button>
+      <button class="tb glass" id="bRocket" aria-label="반물질 추진 수동"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></svg>ANTI</button>
       <button class="tb glass" id="bTgt" aria-label="목표 고르기"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>TARGET</button>
       <button class="tb glass" id="bFire" aria-label="미사일 발사"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 5v9l-3 2-3-2V7z"/><path d="M9 14l-3 4M15 14l3 4M12 18v4"/></svg>MSL</button>
       <button class="tb glass" id="bEject" aria-label="비상 탈출, 두 번 누르기"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M6 21h12"/></svg>EJECT</button>
