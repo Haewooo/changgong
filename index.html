@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<meta name="cg-version" content="2.15.15"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -322,6 +323,7 @@ kbd{display:inline-block;min-width:26px;padding:0 6px;border-radius:6px;backgrou
 .rowi.col{flex-direction:column;align-items:stretch;gap:8px;padding:12px 14px}
 .rowi .val{color:var(--label2);font-size:15px}
 button.rowi{width:100%;text-align:left;color:var(--accent)}
+.rowi[hidden]{display:none} /* display:flex above would beat the hidden attribute */
 button.rowi.danger{color:var(--red)}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--fill);border-radius:9px;padding:2px;gap:2px}
 .seg button{height:32px;border-radius:7px;font-size:13px;font-weight:500;color:var(--label);transition:background-color .2s}
