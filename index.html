@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.15.15"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.15.16"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -60,7 +60,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #hud.fighter #hudBottom{display:none}
 #hudTop{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;gap:6px;align-items:center}
 .chip{height:28px;padding:0 12px;border-radius:14px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap}
-.chip i{width:7px;height:7px;border-radius:50%;background:var(--label3)}
+.chip i{width:7px;height:7px;border-radius:50%;background:var(--label3);transition:background-color .4s ease,box-shadow .4s ease}
 .chip.good i{background:var(--green)}.chip.warn i{background:var(--yellow)}.chip.bad i{background:var(--red)}.chip.od i{background:var(--indigo);box-shadow:0 0 8px var(--indigo)}
 .chip.bad{color:#ffd1ce}
 #loadChip{position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
