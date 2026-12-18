@@ -1,0 +1,33 @@
+Sound effects in this folder
+============================
+
+key1-8.mp3, enter.mp3, thunk.mp3, sortie.mp3 (the startup terminal)
+--------------------------------------------------------------------
+Real keystrokes of a Leopold FC660M (Cherry MX Brown, PBT keycaps), recorded
+by stu556 and released under CC0 1.0 Universal (public domain):
+  https://freesound.org/s/450282/
+  https://creativecommons.org/publicdomain/zero/1.0/
+
+The single presses and releases were cut from that recording by the Patter
+project (github.com/SupernovaIa/patter @ 1c3c779, Resources/Packs/leopold,
+sounds CC0, credited in its tools/REFERENCES.md and pack.json).
+
+What was done here (tools: Python, SciPy, ffmpeg):
+  key1-8      eight presses near the pack's middle brightness, each with its
+              own release 72-96 ms later
+  enter       the dullest press and its release, played 3 semitones slower
+              (a bigger key)
+  thunk       a dull press played one octave and 19 semitones slower, layered,
+              low-passed at 2.6 kHz: the latch when AUTHORIZED comes up
+  sortie      enter's press 5 semitones down with two presses played an
+              octave and two octaves down, low-passed at 3.2 kHz
+No sound was synthesized.
+
+spool.mp3, surge.mp3 (warp drive)
+---------------------------------
+Cut, pitched, filtered and mixed from sound effects by Kenney (kenney.nl),
+CC0 1.0, from github.com/KenneyNL/Starter-Kit-Racing @ 2f2e5f2646dd
+(audio/engine.ogg, audio/impact.ogg) and Starter-Kit-City-Builder
+@ 4535092b740b (sounds/placement-d.ogg).
+
+CC0 needs no credit; this note records where the sounds came from.
