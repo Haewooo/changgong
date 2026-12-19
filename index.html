@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.15.19"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.16.0"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -425,7 +425,9 @@ html:not([lang=ko]) #boot .pan>h2 i{display:none}
 #boot dd.rd{color:var(--hi)}
 #boot .pan:not(.on) dl{visibility:hidden}
 /* the scan: the airframe drawn as a translucent body, turning */
-#bootScan{display:block;flex:1;min-height:0;width:100%}
+/* the canvas keeps the largest size its box has had and the box clips it, so the panel can resize without a new drawing buffer */
+#bootScanBox{position:relative;flex:1;min-height:0;width:100%;overflow:hidden}
+#bootScan{display:block;position:absolute;left:0;top:0}
 #boot .sys{margin:0;padding:8px 14px 10px;list-style:none;display:grid;grid-template-columns:max-content 1fr max-content;column-gap:2ch;color:var(--dim);font-size:12px;line-height:18px;border-top:var(--rule) solid var(--line)}
 #boot .sys li{display:contents}
 #boot .sys b{font-weight:400;color:var(--fg);text-align:right}
@@ -818,7 +820,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   <p class="top" aria-hidden="true"><span>CGNET  <span class="host">hq-sel-03  </span>tty1</span><span class="r"><span id="bootLink"></span><span id="bootVer"></span><span id="bootClock"></span></span></p>
   <div class="deck">
     <section class="pan p-id" id="bootPanId" aria-hidden="true"><h2>인사 기록<i>PERSONNEL</i></h2><dl id="bootRecId"></dl></section>
-    <section class="pan p-scan" id="bootPanScan" aria-hidden="true"><h2>기체 투시<i>AIRFRAME SCAN</i></h2><canvas id="bootScan"></canvas><span class="ret"></span><ul class="sys" id="bootSys"></ul></section>
+    <section class="pan p-scan" id="bootPanScan" aria-hidden="true"><h2>기체 투시<i>AIRFRAME SCAN</i></h2><div id="bootScanBox"><canvas id="bootScan"></canvas></div><span class="ret"></span><ul class="sys" id="bootSys"></ul></section>
     <section class="pan p-log on" id="bootPanLog"><h2>인증 로그<i>AUTH LOG</i></h2>
       <div id="bootScr">
         <div id="bootLog" aria-hidden="true"></div>
