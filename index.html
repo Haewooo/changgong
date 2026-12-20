@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.17.1"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.17.2"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -396,6 +396,10 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
   background:radial-gradient(ellipse 70% 55% at 50% 44%,#0b1830 0,#060b16 48%,#020308 100%);transition:opacity .75s cubic-bezier(.4,0,.2,1)}
 #power::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);pointer-events:none}
 html.resume #power,#power[hidden]{display:none}
+/* Until the script has chosen between the 3D panel (.gl) and the drawn plate
+   (.flat) the screen is plain dark: the drawn plate is in the markup, and
+   would otherwise show for as long as the script takes to load. */
+#power:not(.gl):not(.flat){background:#050302}#power:not(.gl):not(.flat)::before{display:none}#power:not(.gl):not(.flat) #powerSw{visibility:hidden}
 #powerGl{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .6s}
 #power.gl{background:#050302;touch-action:none}#power.gl::before,#power.gl .bloom,#power.gl #powerSw .plate{display:none}
 #power.gl #powerGl{display:block}#power.gl.seen #powerGl{opacity:1}
