@@ -1,0 +1,11 @@
+Textures in this folder (the start-up panel, src/ui/powerscene.js)
+======================================================================
+
+All CC0 1.0 Universal (public domain), https://creativecommons.org/publicdomain/zero/1.0/
+
+panel-n.jpg, panel-r.jpg                 ambientCG "Metal 027" (powder-coated steel): normal, roughness
+steel-n.jpg, steel-r.jpg                 ambientCG "Metal 012" (brushed steel): normal, roughness
+smear-r.jpg                              ambientCG "Smear 001": roughness
+  https://ambientcg.com
+
+What was done here: resized and re-encoded as JPEG.

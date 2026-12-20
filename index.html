@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.16.0"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.17.0"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -388,6 +388,77 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-400.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+2212,U+2588}
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-500.woff2) format('woff2');font-weight:500;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+2212,U+2588}
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-ko.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
+/* Start-up (src/ui/power.js): the dark cockpit before anything is on.
+   With WebGL the panel is a lit 3D scene on #powerGl (src/ui/powerscene.js)
+   and the button is the whole screen (#power.gl). Without it, the drawn plate
+   below stands in: the battery toggle alone, thrown by the press. */
+#power{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(ellipse 70% 55% at 50% 44%,#0b1830 0,#060b16 48%,#020308 100%);transition:opacity .75s cubic-bezier(.4,0,.2,1)}
+#power::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);pointer-events:none}
+html.resume #power,#power[hidden]{display:none}
+#powerGl{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .6s}
+#power.gl{background:#050302;touch-action:none}#power.gl::before,#power.gl .bloom,#power.gl #powerSw .plate{display:none}
+#power.gl #powerGl{display:block}#power.gl.seen #powerGl{opacity:1}
+#power.gl #powerSw{position:absolute;inset:0;justify-content:flex-end;gap:10px;padding:0 24px max(5vh,calc(env(safe-area-inset-bottom) + 20px));text-shadow:0 1px 6px #000,0 0 18px #000}
+#power.gl #powerSw:focus-visible .cap{text-decoration:underline;text-underline-offset:6px}
+#power.gl #powerSw .cap{color:#eda548;font-family:'CG Term',ui-monospace,Menlo,monospace;font-size:15px}
+#power.gl #powerSw .hint{color:#94621f;font-family:'CG Term',ui-monospace,Menlo,monospace;font-size:14px}
+#power.gl #powerSw{text-shadow:none}
+#power.lit{opacity:0;pointer-events:none}
+#power .bloom{position:absolute;left:50%;top:44%;width:40vmax;height:40vmax;margin:-20vmax 0 0 -20vmax;border-radius:50%;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,rgba(190,235,255,.95) 0,rgba(100,210,255,.55) 18%,rgba(40,110,200,.18) 45%,transparent 70%);transform:scale(.02)}
+#power.on .bloom{animation:pwBloom .95s cubic-bezier(.2,.7,.2,1) .18s both}
+@keyframes pwBloom{0%{transform:scale(.02);opacity:0}18%{opacity:.9}100%{transform:scale(4.2);opacity:0}}
+#powerSw{appearance:none;background:none;border:0;padding:24px;margin:0;display:flex;flex-direction:column;align-items:center;gap:16px;color:#8fb3d6;
+  font:600 15px/1.3 system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;z-index:1}
+#powerSw:focus-visible{outline:none}
+#powerSw .plate{position:relative;display:block;font-size:clamp(11px,3.1vmin,14px);width:13em;height:18.6em;border-radius:1em;perspective:46em;
+  background:linear-gradient(90deg,rgba(255,255,255,.035),transparent 12%,transparent 88%,rgba(0,0,0,.25)),repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 2px),linear-gradient(180deg,#1b2a45 0,#111c30 46%,#0a121f 100%);
+  border:1px solid #2c456c;box-shadow:inset 0 1px 0 rgba(170,210,255,.22),inset 0 -1px 0 rgba(0,0,0,.6),inset 0 0 0 .32em rgba(6,11,20,.55),0 1.6em 3.4em rgba(0,0,0,.7),0 0 4em rgba(40,110,200,.12);
+  transition:box-shadow .3s,transform .09s}
+#powerSw:focus-visible .plate{box-shadow:0 0 0 2px var(--accent),inset 0 1px 0 rgba(170,210,255,.22),inset 0 0 0 .32em rgba(6,11,20,.55),0 1.6em 3.4em rgba(0,0,0,.7)}
+#powerSw:active .plate{transform:translateY(1px)}
+#powerSw .scr{position:absolute;width:.72em;height:.72em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6f819a,#232f42 60%,#0a0f18);box-shadow:0 1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(0,0,0,.5)}
+#powerSw .scr::after{content:'';position:absolute;left:14%;right:14%;top:44%;height:12%;background:#070b12;transform:rotate(var(--r,35deg))}
+#powerSw .scr.a{left:.7em;top:.7em}#powerSw .scr.b{right:.7em;top:.7em;--r:-20deg}#powerSw .scr.c{left:.7em;bottom:.7em;--r:80deg}#powerSw .scr.d{right:.7em;bottom:.7em;--r:10deg}
+#powerSw .lbl{position:absolute;top:1.3em;left:0;right:0;text-align:center;font:600 1em/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;margin-right:-.2em;color:#a9c6e6;text-shadow:0 -1px 0 rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.07)}
+#powerSw .sub{position:absolute;bottom:1.15em;left:0;right:0;text-align:center;font:500 .78em/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#55708f}
+#powerSw .lamp{position:absolute;top:3.15em;left:50%;width:1em;height:1em;margin-left:-.5em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#33465f,#121b2a 70%);box-shadow:inset 0 1px 2px rgba(0,0,0,.8),0 0 0 .16em #070c15,0 1px 0 .16em rgba(255,255,255,.07);transition:background .08s,box-shadow .12s}
+#powerSw .well{position:absolute;left:3.5em;right:3.5em;top:5.2em;bottom:2.9em;border-radius:.9em;background:linear-gradient(180deg,#03060b,#0a111c);box-shadow:inset 0 .25em .7em rgba(0,0,0,.95),inset 0 0 0 1px #000,0 1px 0 rgba(170,210,255,.12)}
+#powerSw .mk{position:absolute;left:0;right:0;text-align:center;font:600 .74em/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;margin-right:-.16em;color:#4f6a8a;transition:color .15s,text-shadow .15s}
+#powerSw .mk.on{top:.7em}#powerSw .mk.off{bottom:.7em;color:#8fb3d6}
+#powerSw .collar{position:absolute;left:50%;top:50%;width:2.9em;height:2.9em;margin:-1.45em 0 0 -1.45em;border-radius:50%;background:radial-gradient(circle,#05080d 0 34%,#3b4a5f 36%,#93a3b8 44%,#2a3647 58%,#0c121c 72%);box-shadow:0 .2em .5em rgba(0,0,0,.8)}
+#powerSw .lever{position:absolute;left:50%;top:50%;width:1.5em;height:3.9em;margin:-1.95em 0 0 -.75em;border-radius:.75em;
+  background:linear-gradient(90deg,#4d5968 0,#aab6c4 22%,#f4f8fc 42%,#c3ccd7 56%,#677384 82%,#3a4452 100%);
+  box-shadow:0 .9em .9em -.2em rgba(0,0,0,.85),inset 0 -.5em .6em rgba(0,0,0,.35),inset 0 .2em .3em rgba(255,255,255,.5);
+  transform:translateY(1.55em) scaleY(.86);transition:transform .1s cubic-bezier(.3,1.9,.5,1),box-shadow .1s}
+#powerSw .lever::after{content:'';position:absolute;left:18%;right:18%;bottom:8%;height:26%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.75),transparent 70%)}
+#powerSw .guard{position:absolute;left:2.6em;right:2.6em;top:4.5em;bottom:2.1em;border-radius:.95em .95em 1.1em 1.1em;transform-origin:50% 0;transform-style:preserve-3d;
+  background:linear-gradient(115deg,transparent 0 26%,rgba(255,255,255,.34) 31%,rgba(255,255,255,.08) 37%,transparent 44% 62%,rgba(255,255,255,.12) 66%,transparent 71%),linear-gradient(180deg,rgba(120,215,255,.30),rgba(40,120,220,.16) 55%,rgba(20,70,160,.26));
+  border:1px solid rgba(150,220,255,.7);box-shadow:inset 0 0 1.2em rgba(100,210,255,.22),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -.35em .5em rgba(10,40,90,.5),0 .5em 1.1em rgba(0,0,0,.55);
+  transition:transform .26s cubic-bezier(.25,1.35,.45,1),opacity .26s,box-shadow .26s}
+#powerSw .guard::before{content:'';position:absolute;left:50%;top:-.42em;width:4.6em;height:.7em;margin-left:-2.3em;border-radius:.35em;background:linear-gradient(180deg,#8494a8,#2c3849 55%,#0d131d);box-shadow:0 1px 2px rgba(0,0,0,.7)}
+#powerSw .guard::after{content:'';position:absolute;left:.7em;right:.7em;bottom:.6em;height:.5em;border-radius:.25em;background:repeating-linear-gradient(135deg,#f0bb3e 0 .45em,#16181c .45em .9em);opacity:.85;box-shadow:0 1px 0 rgba(0,0,0,.5)}
+#powerSw .guard .glint{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(100deg,transparent 40%,rgba(255,255,255,.5) 50%,transparent 60%);background-size:260% 100%;background-position:120% 0;animation:pwGlint 4.2s ease-in-out 1.2s infinite}
+@keyframes pwGlint{0%,62%{background-position:120% 0}86%,100%{background-position:-60% 0}}
+#power.open .guard{transform:rotateX(116deg);opacity:.62;box-shadow:inset 0 0 1.2em rgba(100,210,255,.3),inset 0 1px 0 rgba(255,255,255,.55)}
+#power.open .guard .glint{animation:none;opacity:0}
+#power.on .lever{transform:translateY(-1.55em) scaleY(.86);box-shadow:0 -.5em .9em -.2em rgba(0,0,0,.7),inset 0 .5em .6em rgba(0,0,0,.3),inset 0 -.2em .3em rgba(255,255,255,.5),0 0 1.2em rgba(100,210,255,.35)}
+#power.on .lever::after{bottom:auto;top:8%}
+#power.on .lamp{background:radial-gradient(circle at 40% 35%,#fff,#9be4ff 45%,#3aa8e8);box-shadow:0 0 0 .16em #070c15,0 0 .9em .25em rgba(100,210,255,.9),0 0 2.6em .9em rgba(60,150,255,.45)}
+#power.on .mk.on{color:#c9efff;text-shadow:0 0 .7em rgba(100,210,255,.9)}#power.on .mk.off{color:#4f6a8a}
+#power.on .plate{box-shadow:inset 0 1px 0 rgba(170,210,255,.3),inset 0 0 0 .32em rgba(6,11,20,.55),0 1.6em 3.4em rgba(0,0,0,.7),0 0 5em rgba(60,150,255,.4)}
+#powerSw .cap{font-size:17px;letter-spacing:.34em;margin-right:-.34em;color:#cfe3f7}
+#powerSw .hint{font-size:15px;font-weight:500;color:#7fa3c8;animation:pwHint 2.4s ease-in-out infinite}
+#power.open .hint{animation:none;opacity:0;transition:opacity .2s}
+#power.gl.open .cap{opacity:0;transition:opacity .2s}
+@keyframes pwHint{0%,100%{opacity:.5}50%{opacity:1}}
+/* The console wakes: dark until the switch, then the header and each panel in turn. */
+#boot.dark .top,#boot.dark .pan{opacity:0}
+#boot.wake .top,#boot.wake .pan{animation:pwWake .34s steps(1,end) both}
+#boot.wake .top{animation-delay:.02s}#boot.wake .p-log{animation-delay:.1s}#boot.wake .p-id{animation-delay:.22s}#boot.wake .p-scan{animation-delay:.32s}#boot.wake .p-svc{animation-delay:.42s}#boot.wake .p-auth{animation-delay:.5s}
+@keyframes pwWake{0%{opacity:0}12%{opacity:.9}24%{opacity:.15}40%{opacity:1}55%{opacity:.55}70%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#power,#powerSw .lever,#powerSw .guard{transition:none}#power.on .bloom,#powerSw .guard .glint,#powerSw .hint,#boot.wake .top,#boot.wake .pan{animation:none}}
 #boot{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;background:#0b0704;color:#eda548;
   --fg:#eda548;--bg:#0b0704;--hi:#ffd596;--dim:#94621f;--line:#4d3211;--rule:1px;
   font:400 13px/20px 'CG Term',ui-monospace,Menlo,monospace;font-variant-ligatures:none;-webkit-font-smoothing:antialiased;
@@ -441,6 +512,7 @@ html:not([lang=ko]) #boot .pan>h2 i{display:none}
 #bootScr{flex:1;min-height:0;overflow-y:auto;padding-bottom:1lh;overflow-x:hidden;scrollbar-width:none}
 #bootScr::-webkit-scrollbar{display:none}
 #bootLog .ln{min-height:20px;white-space:pre-wrap;overflow-wrap:anywhere;padding-left:2ch;text-indent:-2ch}
+#bootLog.replay .ln:not(.shown):not(.job){display:none}
 #bootLog .tag{color:var(--fg)}
 #bootLog .ok .tag,#bootLog .target .tag{font-weight:500}
 #bootLog .fail .tag{color:var(--hi)}
@@ -838,6 +910,8 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   <p class="sr" id="bootSay" role="status" aria-live="polite"></p>
   <button type="button" id="bootSkip" hidden><span class="esc">esc  </span>skip</button>
 </div>
+<div id="power"><canvas id="powerGl" aria-hidden="true"></canvas><span class="bloom" aria-hidden="true"></span><button type="button" id="powerSw" aria-label="시동 걸기"><span class="plate" aria-hidden="true"><i class="scr a"></i><i class="scr b"></i><i class="scr c"></i><i class="scr d"></i><span class="lbl">BATT</span><span class="lamp"></span><span class="well"><span class="mk on">ON</span><span class="mk off">OFF</span><span class="collar"></span><span class="lever"></span></span></span><span class="cap" aria-hidden="true">배터리</span><span class="hint" aria-hidden="true">눌러서 시동 걸기</span></button></div>
+<script>try{var r=JSON.parse(sessionStorage.getItem('skyrush.resume')||'null');if(r&&Date.now()-r.at<120000)document.documentElement.classList.add('resume')}catch(e){}</script>
 
 <script>window.CESIUM_BASE_URL = './cesium/';</script>
 <script src="cesium/Cesium.js"></script>
