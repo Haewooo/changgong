@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.19.1"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.19.2"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -182,7 +182,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #aim{position:fixed;left:50%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,213,150,.45);z-index:3;pointer-events:none}
 #aim::before{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:rgba(255,213,150,.45)}
 #aimDot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 1px #0b0704}
-#toast{position:fixed;left:50%;top:calc(52px + var(--st));transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;z-index:6;opacity:0;
+#toast{position:fixed;left:50%;top:calc(52px + var(--st));transform:translateX(-50%);padding:9px 16px;font-size:13px;font-weight:500;z-index:9;opacity:0; /* over the menus (8) and the world map (9, earlier in the page) */
   transition:opacity .2s;pointer-events:none;text-align:center;max-width:min(86vw,520px)}
 #toast.on{opacity:1}
 
@@ -369,6 +369,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:0;backg
 /* The sortie menu carries on from the sign-in terminal: its header line, a panel title on the hairline, rows. */
 #start .sheet{position:relative;overflow:visible;display:flex;flex-direction:column;padding:0}
 #start .sheet>.scroll{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:20px 16px 16px;min-height:0}
+/* The sortie button stays at the foot of the list's window: on a phone the list is taller than the screen. */
+#start #goBtn{position:sticky;bottom:0;z-index:2;box-shadow:inset 0 0 0 1px var(--label),0 -14px 0 #0b0704,0 16px 0 #0b0704}
+#start #goBtn:not(:hover):not(:focus-visible):not(:active){background:#0b0704}
 #start .ptitle{position:absolute;top:0;left:10px;margin:0;padding:0 6px;transform:translateY(-50%);background:#0b0704;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.04em;color:var(--label2);white-space:nowrap}
 #start .ptitle i{font-style:normal;margin-left:1.5ch;color:var(--label3)}
 #start .tline{display:flex;justify-content:space-between;align-items:baseline;gap:2ch;margin:0 0 4px;font-size:12px;color:var(--label3);white-space:pre}
@@ -403,6 +406,9 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:0;backg
   background:radial-gradient(ellipse 70% 55% at 50% 44%,#0b1830 0,#060b16 48%,#020308 100%);transition:opacity .75s cubic-bezier(.4,0,.2,1)}
 #power::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px);pointer-events:none}
 html.resume #power,#power[hidden]{display:none}
+/* Still nothing after 5 s (a slow first download): say so instead of a black page. */
+#power:not(.gl):not(.flat)::after{content:'LOADING';color:#94621f;font:400 13px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;opacity:0;animation:pwSlow 1ms 5s forwards!important}
+@keyframes pwSlow{to{opacity:1}}
 /* Until the script has chosen between the 3D panel (.gl) and the drawn plate
    (.flat) the screen is plain dark: the drawn plate is in the markup, and
    would otherwise show for as long as the script takes to load. */
@@ -606,6 +612,29 @@ html:not([lang=ko]) #boot .pan>h2 i{display:none}
   #boot .top .r{gap:2ch}
   #boot .key{line-height:44px;font-size:13px}
   #bootSkip{right:calc(10px + var(--sr,0px));top:calc(2px + var(--st,0px))}
+}
+/* A phone on its side: under 520 px of height the four panels cannot stack, and they ran into each
+   other. The two records sit side by side, the log takes what is left, and the type is the phone's. */
+@media (max-height:520px) and (orientation:landscape){
+  #boot{font-size:11px;line-height:16px;padding:calc(10px + var(--st,0px)) calc(10px + var(--sr,0px)) calc(10px + var(--sb,0px)) calc(10px + var(--sl,0px))}
+  #boot .deck{gap:10px 6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 30%;grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"id svc scan" "log log scan" "auth auth auth"}
+  #boot .pan{padding:16px 9px 8px}
+  #boot .pan>h2{left:6px;padding:0 4px;font-size:10.5px;line-height:14px}
+  #boot .pan>h2 i{display:none}
+  #boot .p-scan{padding:16px 0 0}
+  #boot dl{font-size:11px;line-height:16px;column-gap:1.5ch;row-gap:0}
+  #boot dd{min-height:16px}
+  #boot .sys{display:none}
+  #boot .ret{height:calc(100% - 16px);inset:16px 0 auto 0}
+  #boot .p-auth{padding:0 10px;margin-top:-10px}
+  #boot.granted .p-auth{padding:12px 10px 4px}
+  #bootAuth .ln{font-size:18px}
+  #bootAuth .ln.granted{font-size:12px}
+  #bootAuth .ln.prompt{font-size:11px;line-height:16px;margin-top:4px}
+  #bootLog .ln{min-height:16px}
+  #boot .cur{height:12px;margin-bottom:-2px}
+  #boot .top{margin-bottom:10px}
+  #boot .key{margin:2px 0 0;line-height:44px;font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){
   #boot{transition:opacity .5s linear}
@@ -822,6 +851,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
         <span>AP · VIEW</span><span>오토파일럿 · 3인칭/조종석 시점</span>
         <span>오른쪽 화면</span><span>끌어서 둘러보기 (설정에서 켜기)</span>
       </div>
+      <p class="note">선회: 짧게 눌러 30도 넘게 기울이고 손을 떼면 그 기울기로 계속 돕니다. 더 얕으면 수평으로 돌아오고, 계속 누르고 있으면 뒤집힙니다.</p>
       <p class="note">착륙: 기어를 내리고 470 km/h 이하, 초당 7 m 이하로 내려앉으십시오. 달과 화성에선 VTOL로 천천히 내려가면 됩니다. 바다에는 착륙할 수 없습니다.</p>
       <p class="note">우주: 스로틀을 끝까지 올리고 기수를 들면 스크램제트와 반물질 추진으로 대기권을 벗어납니다. 우주에서는 로켓이 자동으로 켜지고, 비행 보조(FA)가 기수 방향으로 날게 해줍니다. X로 끄면 순수 궤도 비행입니다.</p>
       <p class="note">오토파일럿(Y): 지금 고도·방향·속도를 붙잡습니다. 켜진 동안 W/S는 목표 고도, A/D는 목표 방향, 스로틀 키는 목표 속도를 조정합니다.</p>
@@ -944,6 +974,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 
 <script>window.CESIUM_BASE_URL = './cesium/';</script>
 <script src="cesium/Cesium.js"></script>
-<script src="app.js"></script>
+<script>function cgNoApp(){document.getElementById('power').hidden=true;document.getElementById('boot').classList.add('failed');document.getElementById('bootMsg').textContent='앱 파일을 받지 못했습니다. 연결을 확인한 뒤 새로고침해 주십시오.';document.getElementById('bootActions').hidden=false;document.getElementById('bootRetry').hidden=true;document.getElementById('bootReload').onclick=function(){location.reload()}}</script>
+<script src="app.js" onerror="cgNoApp()"></script>
 </body>
 </html>
