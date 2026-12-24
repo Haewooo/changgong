@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.20.0"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.20.1"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -210,7 +210,7 @@ body.fhud #navCap .clk,body.fhud.space #navCap{display:none}
 #sSpd{text-align:right;justify-items:end}
 #sMid{display:flex;align-items:center;padding:10px 14px}
 body.space #hudBottom,body.space #gearP,body.space #coord,body.space #mapBox,body.space #bGear,body.space #bHover,body.space #bRocket{display:none!important}
-body:not(.space) #bTgt{display:none}
+body:not(.space) #bTgt,body:not(.ahead) #bThink,body.space #bThink{display:none}
 body.fhud #spaceBottom{display:none}
 body.space #hud.warp .arc{stroke:var(--indigo)}
 #spaceHud .cap{transition:box-shadow .4s ease}
@@ -402,10 +402,12 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:0;backg
    its power comes on and the result once when it locks; that is all. */
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-400.woff2) format('woff2');font-weight:400;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+2212,U+2588}
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-500.woff2) format('woff2');font-weight:500;font-display:block;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2190-21FF,U+2212,U+2588}
+/* A name the player types (.nm) can hold any syllable there is: these are the ones the two faces below lack. */
+@font-face{font-family:'CG Term Rest';src:url(fonts/cg-term-ko-rest.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+3131-3163,U+AC00-D7A3}
 /* Korean, cut by tools/make-fonts.py: run it when text is added. Where two faces hold a syllable the later one
    is used, so -more is fetched only for one the app itself never writes: a place name, mostly. */
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-ko-more.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
-@font-face{font-family:'CG Term';src:url(fonts/cg-term-ko.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+AC00,U+AC04,U+AC08,U+AC10-AC12,U+AC14-AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC78,U+AC80,U+AC8C,U+AC94,U+ACA8-ACA9,U+ACB0,U+ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD11,U+AD34,U+AD50,U+AD6C-AD6D,U+AD70,U+AD74,U+AD8C,U+ADA4,U+ADC0,U+ADF8-ADF9,U+ADFC,U+AE08-AE09,U+AE30,U+AE34,U+AE40-AE41,U+AE4C,U+AE65,U+AE68,U+AEBC,U+AF2C,U+AFB8,U+AFC0,U+B044,U+B04A,U+B04C,U+B054,U+B057,U+B05D,U+B098-B099,U+B09C,U+B0A0,U+B0A8-B0A9,U+B0AE,U+B0B4,U+B108,U+B118,U+B123-B124,U+B137,U+B144,U+B178-B179,U+B180,U+B192,U+B204,U+B20C,U+B274,U+B290,U+B294,U+B298,U+B2A5,U+B2C8,U+B2D0,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F5,U+B2F9,U+B2FF-B300,U+B354,U+B358,U+B370,U+B378,U+B3C4,U+B3CC,U+B3D5,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B458,U+B4A4,U+B4DC,U+B4E0,U+B4E4,U+B4F1,U+B529-B52A,U+B530,U+B545,U+B54C,U+B550,U+B5A0,U+B5A8,U+B5BC,U+B610,U+B77C-B77D,U+B780,U+B784,U+B78C,U+B791,U+B798-B799,U+B79C,U+B7A8,U+B7B5,U+B7EC,U+B7F0,U+B7FF,U+B808,U+B80C,U+B824-B825,U+B82C,U+B838,U+B85C-B85D,U+B860,U+B8CC,U+B8E8-B8E9,U+B8F0,U+B958-B959,U+B974,U+B978,U+B97C,U+B984-B985,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9DE,U+B9E8,U+BA3C,U+BA40,U+BA48,U+BA54-BA55,U+BA5C,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BABB,U+BB34,U+BB38,U+BB3C,U+BB44,U+BBF8,U+BBFC,U+BC00,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC24,U+BC29,U+BC30-BC31,U+BC34,U+BC84,U+BC88,U+BC95,U+BC97,U+BCA0,U+BCA8,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD80-BD81,U+BD84,U+BD88,U+BD99,U+BE0C,U+BE14,U+BE44-BE45,U+BE4C,U+BE5B,U+BE60,U+BE68,U+C0AC,U+C0B0,U+C0B4,U+C0BF,U+C0C1,U+C0C8-C0C9,U+C0CC,U+C0E4,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C158,U+C18C-C18D,U+C190,U+C218,U+C21C,U+C228,U+C288,U+C2A4,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC-C2ED,U+C2F1,U+C37C,U+C3E0,U+C4F8,U+C501,U+C544,U+C548-C54A,U+C54C,U+C558,U+C560,U+C564,U+C571,U+C57D,U+C591,U+C595,U+C5B4-C5B5,U+C5B8,U+C5C5-C5C6,U+C5C8,U+C5D0,U+C5D4,U+C5D8,U+C5E1,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C605-C606,U+C608,U+C624-C625,U+C628,U+C62C,U+C635,U+C640,U+C644,U+C654-C655,U+C67C,U+C694-C695,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C1,U+C6C3,U+C6CC,U+C6D0,U+C6E0,U+C6E8,U+C704,U+C720,U+C73C,U+C740,U+C744,U+C74C-C74D,U+C751,U+C758,U+C774,U+C778,U+C77C,U+C784-C785,U+C788,U+C790-C791,U+C7A1,U+C7A5,U+C7AC,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C,U+C824,U+C838,U+C84C,U+C870-C871,U+C885,U+C8FC,U+C900,U+C904,U+C90D,U+C911,U+C988,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9E7,U+C9F8,U+CABD,U+CC29,U+CC3D-CC3E,U+CC44,U+CC98,U+CC9C,U+CCAD,U+CCB4,U+CD08,U+CD1D,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA4-CDA5,U+CDA9,U+CDC4,U+CDE8,U+CE58,U+CE68,U+CE6D,U+CE74,U+CE7C,U+CE85,U+CE90,U+CE94,U+CEAC,U+CF00,U+CF08,U+CF13,U+CF1C,U+CF24,U+CF2C,U+CF30,U+CF54-CF55,U+CF5C,U+CF69,U+CFC4,U+CFE0,U+CFE8,U+D034,U+D050,U+D06C,U+D074,U+D0A4,U+D0C0,U+D0C4,U+D0C8,U+D0D1,U+D0DC-D0DD,U+D0ED,U+D130,U+D134,U+D14C,U+D154,U+D15C,U+D1A0,U+D1A4,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2C0,U+D2F0-D2F1,U+D30C,U+D328,U+D32C,U+D37C,U+D398,U+D3A0,U+D3BC,U+D3C9,U+D3EC-D3ED,U+D3F4,U+D45C,U+D478,U+D480,U+D504,U+D50C,U+D53C-D53D,U+D544,U+D558,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D604,U+D611,U+D614-D615,U+D638,U+D640,U+D648,U+D64D,U+D654-D655,U+D658,U+D65C,U+D68C,U+D6C4,U+D718,U+D761,U+D788,U+D799,U+D7A3}
+@font-face{font-family:'CG Term';src:url(fonts/cg-term-ko.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+AC00,U+AC04,U+AC08,U+AC10-AC12,U+AC14-AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC78,U+AC80,U+AC8C,U+AC94,U+ACA8-ACA9,U+ACB0,U+ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD11,U+AD34,U+AD50,U+AD6C-AD6D,U+AD70,U+AD74-AD75,U+AD8C,U+ADA4,U+ADC0,U+ADF8-ADF9,U+ADFC,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE40-AE41,U+AE4C,U+AE65,U+AE68,U+AEBC,U+AF2C,U+AFB8,U+AFC0,U+B044,U+B04A,U+B04C,U+B054,U+B057,U+B05D,U+B098-B099,U+B09C,U+B0A0,U+B0A8-B0A9,U+B0AC,U+B0AE,U+B0B4,U+B108,U+B118,U+B123-B124,U+B137,U+B144,U+B178-B179,U+B180,U+B192-B193,U+B204,U+B20C,U+B274,U+B290,U+B294,U+B298,U+B2A5,U+B2C8,U+B2D0,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F5,U+B2F9,U+B2FF-B300,U+B354,U+B358,U+B370,U+B378,U+B3C4,U+B3CC,U+B3D5,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B458,U+B4A4,U+B4DC,U+B4E0,U+B4E4,U+B4F1,U+B529-B52A,U+B530,U+B545,U+B54C,U+B550,U+B5A0,U+B5A8,U+B5BC,U+B610,U+B6F0,U+B77C-B77D,U+B780,U+B784,U+B78C,U+B791,U+B798-B799,U+B79C,U+B7A8,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FF,U+B808,U+B80C,U+B824-B825,U+B82C,U+B838,U+B85C-B85D,U+B860,U+B8CC,U+B8E8-B8E9,U+B8F0,U+B958-B959,U+B974,U+B978,U+B97C,U+B984-B985,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9DE,U+B9E8,U+BA3C,U+BA40,U+BA48,U+BA54-BA55,U+BA5C,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BABB,U+BB34,U+BB38,U+BB3C,U+BB44,U+BBF8,U+BBFC,U+BC00,U+BC11,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC24,U+BC29,U+BC30-BC31,U+BC34,U+BC84,U+BC88,U+BC95,U+BC97,U+BCA0,U+BCA8,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD80-BD81,U+BD84,U+BD88-BD89,U+BD99,U+BE0C,U+BE14,U+BE44-BE45,U+BE4C,U+BE54,U+BE5B,U+BE60,U+BE68,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0BF,U+C0C1,U+C0C8-C0C9,U+C0CC,U+C0E4,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C158,U+C18C-C18D,U+C190,U+C19F,U+C218,U+C21C,U+C228,U+C288,U+C2A4,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC-C2ED,U+C2F1,U+C37C,U+C3E0,U+C4F0,U+C4F8,U+C501,U+C544,U+C548-C54A,U+C54C,U+C558,U+C55E,U+C560,U+C564,U+C571,U+C57C-C57D,U+C591,U+C595,U+C5B4-C5B5,U+C5B8,U+C5C5-C5C6,U+C5C8,U+C5D0,U+C5D4,U+C5D8,U+C5E1,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C605-C606,U+C608,U+C624-C625,U+C628,U+C62C,U+C635,U+C640,U+C644,U+C654-C655,U+C67C,U+C694-C695,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C1,U+C6C3,U+C6CC,U+C6D0,U+C6E0,U+C6E8,U+C704,U+C720,U+C73C,U+C740,U+C744,U+C74C-C74D,U+C751,U+C758,U+C774,U+C778,U+C77C,U+C784-C785,U+C788,U+C790-C791,U+C7A1,U+C7A5,U+C7AC,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C,U+C824,U+C838,U+C84C,U+C870-C871,U+C885,U+C8FC,U+C900,U+C904,U+C90D,U+C911,U+C988,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9E7,U+C9F8,U+CABD,U+CC29,U+CC3D-CC3E,U+CC44,U+CC98,U+CC9C,U+CCAD,U+CCB4,U+CCE4,U+CD08,U+CD1D,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA4-CDA5,U+CDA9,U+CDC4,U+CDE8,U+CE58,U+CE68,U+CE6D,U+CE74,U+CE7C,U+CE85,U+CE90,U+CE94,U+CEAC,U+CF00,U+CF08,U+CF13,U+CF1C,U+CF24,U+CF2C,U+CF30,U+CF54-CF55,U+CF5C,U+CF69,U+CFC4,U+CFE0,U+CFE8,U+D034,U+D050,U+D06C,U+D074,U+D0A4,U+D0C0,U+D0C4,U+D0C8,U+D0D1,U+D0DC-D0DD,U+D0ED,U+D130,U+D134,U+D14C,U+D154,U+D15C,U+D1A0,U+D1A4,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2C0,U+D2F0-D2F1,U+D30C,U+D328,U+D32C,U+D37C,U+D398,U+D3A0,U+D3BC,U+D3C9,U+D3EC-D3ED,U+D3F4,U+D45C,U+D478,U+D480,U+D48D,U+D504,U+D50C,U+D53C-D53D,U+D544,U+D558,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D604,U+D611,U+D614-D615,U+D638,U+D640,U+D648,U+D64D,U+D654-D655,U+D658,U+D65C,U+D68C,U+D69F,U+D6C4,U+D718,U+D761,U+D788,U+D799,U+D7A3}
 /* Start-up (src/ui/power.js): the dark cockpit before anything is on.
    With WebGL the panel is a lit 3D scene on #powerGl (src/ui/powerscene.js)
    and the button is the whole screen (#power.gl). Without it, the drawn plate
@@ -533,9 +535,10 @@ html:not([lang=ko]) #boot .pan>h2 i{display:none}
 #bootScan{display:block;position:absolute;left:0;top:0}
 #boot .sys{margin:0;padding:8px 14px 10px;list-style:none;display:grid;grid-template-columns:max-content 1fr max-content;column-gap:2ch;color:var(--dim);font-size:12px;line-height:18px;border-top:var(--rule) solid var(--line)}
 #boot .sys li{display:contents}
+@media (max-width:767px){#boot .sys{column-gap:1ch}} /* a small tablet upright: the sizes stay on one line */
 #boot .sys b{font-weight:400;color:var(--fg);text-align:right}
 #boot .p-scan:not(.on) .sys,#boot .p-scan:not(.on) canvas{visibility:hidden}
-#boot .ret{position:absolute;inset:22px 0 auto 0;height:calc(100% - 22px - var(--sysh,100px));pointer-events:none}
+#boot .ret{position:absolute;inset:22px 0 auto 0;height:calc(100% - 22px - var(--sysh,118px));pointer-events:none}
 #boot .ret::before,#boot .ret::after{content:'';position:absolute;width:10px;height:10px;border:0 solid var(--dim)}
 #boot .ret::before{left:10px;top:8px;border-left-width:1px;border-top-width:1px}
 #boot .ret::after{right:10px;bottom:8px;border-right-width:1px;border-bottom-width:1px}
@@ -567,6 +570,14 @@ html:not([lang=ko]) #boot .pan>h2 i{display:none}
 #bootAuth .granted{font-weight:500}
 #bootAuth .granted:last-child{color:var(--dim)}
 #bootAuth .cur{height:.8em;margin-bottom:-.06em}
+/* the first sign-in's question: a field on the log's last line, the key under it */
+#boot .ask{margin:0}
+#boot .ask .ln{display:flex;align-items:baseline;white-space:pre;min-height:20px}
+#boot .ask input{flex:1;min-width:0;height:inherit;margin:0;padding:0;border:0;border-radius:0;outline:none;background:none;color:var(--hi);caret-color:var(--fg);caret-shape:block;font-size:inherit;line-height:inherit;-webkit-appearance:none;appearance:none;-webkit-user-select:text;user-select:text}
+#boot.asking .p-log{cursor:text}
+#boot.kb{transition:none;padding-bottom:6px}
+.nm{font-family:'CG Term','CG Term Rest',ui-monospace,Menlo,monospace}
+.nm.dev{font-family:ui-monospace,Menlo,monospace}
 /* the keys: inverse video marks the one that takes Enter */
 #boot .key{display:inline-block;margin:12px 0 6px;padding:0 1ch;border:0;border-radius:0;background:none;color:var(--fg);font:inherit;font-weight:500;line-height:44px;cursor:pointer;white-space:pre;-webkit-tap-highlight-color:transparent}
 #boot .key:focus{outline:none}
@@ -697,6 +708,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   #tright{right:calc(12px + var(--sr));bottom:calc(10px + var(--sb));grid-template-columns:repeat(3,44px) 52px;grid-template-rows:repeat(3,44px)}
   #bBrake{grid-area:3/1}#bOD{grid-area:3/2}#bFire{grid-area:3/3}
   #thr{grid-area:1/4/4/5}
+  body.ahead:not(.space) #tright{grid-template-rows:repeat(4,44px)}body.ahead:not(.space) #thr{grid-area:1/4/5/5}#bThink{grid-area:4/1/5/4}#tright #bThink{width:144px}
   #hudTop,body.touch #hudTop{left:calc(12px + var(--sl));transform:none;max-width:calc(100% - 76px - var(--sl) - var(--sr));justify-content:flex-start}
 }
 /* Phone landscape: throttle at the right edge, warp, missile and brake beside it,
@@ -705,6 +717,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   #tright{right:calc(10px + var(--sr));bottom:calc(8px + var(--sb));grid-template-columns:repeat(6,38px) 4px 44px 48px;grid-template-rows:repeat(3,44px);column-gap:6px;row-gap:8px}
   #bOD{grid-area:1/8}#bFire{grid-area:2/8}#bBrake{grid-area:3/8}
   #thr{grid-area:1/9/4/10}
+  #bThink{grid-area:2/5/3/8}#tright #bThink{width:82px}
   #tright #thr{width:48px}
   #bEject,#bView,#bGear,#bHover,#bAP,#bTgt,#bRocket{grid-row:3}
   #tright #bEject,#tright #bView,#tright #bGear,#tright #bHover,#tright #bAP,#tright #bTgt,#tright #bRocket{width:38px;height:38px;font-size:7.5px}
@@ -819,13 +832,14 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     </div>
     <div class="tcol">
       <button class="tb glass" id="bAP" aria-label="오토파일럿"><svg class="i" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/><circle cx="12" cy="12" r="4"/></svg>AP</button>
-      <button class="tb glass" id="bRocket" aria-label="반물질 추진 수동"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></svg>ANTI</button>
+      <button class="tb glass" id="bRocket" aria-label="빔코어 추진 수동"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></svg>ANTI</button>
       <button class="tb glass" id="bTgt" aria-label="목표 고르기"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>TARGET</button>
       <button class="tb glass" id="bFire" aria-label="미사일 발사"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 5v9l-3 2-3-2V7z"/><path d="M9 14l-3 4M15 14l3 4M12 18v4"/></svg>MSL</button>
       <button class="tb glass" id="bEject" aria-label="비상 탈출, 두 번 누르기"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M6 21h12"/></svg>EJECT</button>
       <button class="tb glass" id="bView" aria-label="시점 바꾸기"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>VIEW</button>
     </div>
     <div class="tcol">
+      <button class="tb glass" id="bThink" aria-label="초사고가속"><svg class="i" viewBox="0 0 24 24"><path d="M3 8l5 4-5 4M10 6l6 6-6 6M17 4l5 8-5 8"/></svg>ACCEL</button>
       <button class="tb glass" id="bOD" aria-label="워프 가속"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span id="bODt">워프 가속</span></button>
       <div id="thr" class="glass" role="slider" aria-label="스로틀"><div id="thrFill"></div><div id="thrAB"></div><span>THR</span></div>
     </div>
@@ -861,7 +875,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       </div>
       <p class="note">선회: 짧게 눌러 30도 넘게 기울이고 손을 떼면 그 기울기로 계속 돕니다. 더 얕으면 수평으로 돌아오고, 계속 누르고 있으면 뒤집힙니다.</p>
       <p class="note">착륙: 기어를 내리고 470 km/h 이하, 초당 7 m 이하로 내려앉으십시오. 달과 화성에선 VTOL로 천천히 내려가면 됩니다. 바다에는 착륙할 수 없습니다.</p>
-      <p class="note">우주: 스로틀을 끝까지 올리고 기수를 들면 스크램제트와 반물질 추진으로 대기권을 벗어납니다. 우주에서는 로켓이 자동으로 켜지고, 비행 보조(FA)가 기수 방향으로 날게 해줍니다. X로 끄면 순수 궤도 비행입니다.</p>
+      <p class="note">우주: 스로틀을 끝까지 올리고 기수를 들면 스크램제트와 빔코어 추진으로 대기권을 벗어납니다. 우주에서는 로켓이 자동으로 켜지고, 비행 보조(FA)가 기수 방향으로 날게 해줍니다. X로 끄면 순수 궤도 비행입니다.</p>
       <p class="note">오토파일럿(Y): 지금 고도·방향·속도를 붙잡습니다. 켜진 동안 W/S는 목표 고도, A/D는 목표 방향, 스로틀 키는 목표 속도를 조정합니다.</p>
     </details>
     <p class="note" id="installHint"></p>
@@ -881,6 +895,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     <h2>화면</h2>
     <div class="group">
       <div class="rowi col"><span>언어 · Language</span><div class="seg" id="sLang"></div></div>
+      <div class="rowi col"><span>이름</span><input class="field nm" id="sName" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="이름"></div>
       <div class="rowi col"><span>위성사진</span><div class="seg" id="sImg"></div></div>
       <div class="rowi col"><span>시간</span><div class="seg" id="sTod"></div></div>
       <div class="rowi col"><span>그래픽</span><div class="seg" id="sQ"></div></div>
@@ -889,6 +904,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <div class="rowi"><span>3인칭 수평 유지 (켜면 하늘이 늘 위 · 루프 땐 카메라가 돌아 따라갑니다)</span><input type="checkbox" class="switch" id="sLevel"></div>
       <div class="rowi"><span>주변 둘러보기 (오른쪽 마우스 · V · 오른쪽 화면 드래그)</span><input type="checkbox" class="switch" id="sLook"></div>
       <div class="rowi"><span>지도</span><input type="checkbox" class="switch" id="sMap"></div>
+      <div class="rowi"><span>지형 안내선 (밤과 구름 속 땅 모양 · 충돌할 곳 · 가장 급한 선회)</span><input type="checkbox" class="switch" id="sLines"></div>
       <div class="rowi"><span>터치 버튼 표시 (끄면 화면이 깨끗합니다 · 키보드나 게임패드로 조종)</span><input type="checkbox" class="switch" id="sTouchUi"></div>
     </div>
     <p class="note">고해상도는 인터넷이 될 때 Esri 위성사진(달·화성은 NASA Trek)을 받아옵니다. 인터넷이 없으면 앱에 든 사진을 씁니다.</p>
