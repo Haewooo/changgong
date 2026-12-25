@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.20.2"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.20.3"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -15,6 +15,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="fetch" crossorigin href="brand/opening/city.bin">
 <link rel="stylesheet" href="cesium/Widgets/CesiumWidget/CesiumWidget.css">
 <style>
 /* ---------- Tokens: the records terminal's amber on warm black, one monospace face, hairlines, square corners ---------- */
@@ -230,6 +231,16 @@ body.space #hud.warp .arc{stroke:var(--indigo)}
 .tb svg.i{stroke-width:1.5}
 .tb.on{background:var(--label);color:var(--on-accent)}
 #bOD{width:84px;height:84px}
+/* On foot: the way out of the craft and back, and the two buttons for the thumb. Everything of the flight's makes way. */
+#tfoot{display:none;position:absolute;right:calc(20px + var(--sr));bottom:calc(22px + var(--sb));align-items:flex-end;gap:14px;pointer-events:auto}
+#tfoot .tb{letter-spacing:.02em;font-size:11px}
+#tfoot #bDash{width:92px;height:92px;font-size:12px}#tfoot #bJump{width:72px;height:72px;margin-bottom:46px}
+#bBoard{position:fixed;left:50%;bottom:calc(116px + var(--sb));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;font-size:14px;font-weight:500;color:var(--label);white-space:nowrap}
+#bBoard kbd{font:inherit;font-size:11px;color:var(--accent);border:1px solid var(--glass-edge);padding:2px 7px}#bBoard kbd:empty{display:none}
+#bBoard.away{color:var(--label2);font-size:12px;min-height:36px;padding:0 14px}
+body.foot #bBoard{bottom:calc(28px + var(--sb))}
+body.foot #tfoot{display:flex}
+body.foot #tright,body.foot #fhud,body.foot #hudTop,body.foot #hudBottom,body.foot #odSeq,body.foot #singul,body.foot #gpwsBox,body.foot #aim,body.foot #coord,body.space #bBoard,body.space #tfoot{display:none!important}
 #bOD.ready{color:#d6d5ff;box-shadow:inset 0 0 0 1px var(--indigo);background:rgba(125,122,255,.28)}
 #thr{width:60px;height:236px;position:relative;overflow:hidden;touch-action:none}
 #thr::before{content:'';position:absolute;inset:0 0 0 auto;width:8px;background:repeating-linear-gradient(to top,var(--label3) 0 1px,transparent 1px 10%);pointer-events:none}
@@ -381,6 +392,20 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:0;backg
 #start .ptitle i{font-style:normal;margin-left:1.5ch;color:var(--label3)}
 #start .tline{display:flex;justify-content:space-between;align-items:baseline;gap:2ch;margin:0 0 4px;font-size:12px;color:var(--label3);white-space:pre}
 #start .tline .verRow{margin:0}
+/* The craft for the flight: a row moved sideways by hand (src/ui/craftpick.js) */
+#pick{position:relative;overflow:hidden;touch-action:pan-y;cursor:grab;margin:0 -16px;padding:0 0 2px}
+#pick.table{cursor:ew-resize}#pick.held{cursor:grabbing}
+#pick .stage{position:relative;height:clamp(150px,27vh,236px)}
+#pickGl{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .3s ease}#pickGl.on{opacity:1}
+#pick .step{position:absolute;bottom:2px;z-index:1;width:56px;height:60px;font-size:18px;color:var(--label)}
+#pickPrev{left:0}#pickNext{right:0}
+#pick .step:hover,#pick .step:focus-visible{background:var(--fill)}#pick .step:active{background:var(--fill2)}
+#pick .step:disabled{color:var(--sep);background:none;cursor:inherit}
+#pick .names{display:grid}
+#pick .pn{grid-area:1/1;display:flex;flex-direction:column;align-items:center;text-align:center;will-change:transform}
+#pick .pn b{font-size:17px;line-height:24px;font-weight:500;letter-spacing:.08em;color:var(--accent)}
+#pick .pn span{font-size:12px;line-height:18px;color:var(--label2);white-space:pre-wrap}
+@media (max-height:520px){#pick .stage{height:132px}}
 /* ---- Intro: fonts and the #start lockup ---- */
 @font-face{font-family:'CG Display';src:url(fonts/gothic-logo-700.woff2) format('woff2');font-weight:700;font-display:block;unicode-range:U+CC3D,U+ACF5,U+C0B0,U+C5C5}
 @font-face{font-family:'CG Latin';src:url(fonts/inter-logo.woff2) format('woff2');font-weight:300 700;font-display:swap}
@@ -408,6 +433,8 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:0;backg
    is used, so -more is fetched only for one the app itself never writes: a place name, mostly. */
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-ko-more.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7A3}
 @font-face{font-family:'CG Term';src:url(fonts/cg-term-ko.woff2) format('woff2');font-weight:400 500;font-display:swap;unicode-range:U+AC00,U+AC04,U+AC08,U+AC10-AC12,U+AC14-AC15,U+AC19,U+AC1C,U+AC70,U+AC74,U+AC78,U+AC80,U+AC8C,U+AC94,U+ACA8-ACA9,U+ACB0,U+ACBD,U+ACC4,U+ACE0-ACE1,U+ACE7-ACE8,U+ACF3,U+ACF5,U+ACFC,U+AD11,U+AD34,U+AD50,U+AD6C-AD6D,U+AD70,U+AD74-AD75,U+AD8C,U+ADA4,U+ADC0,U+ADF8-ADF9,U+ADFC,U+AE08-AE09,U+AE30,U+AE34,U+AE38,U+AE40-AE41,U+AE4C,U+AE65,U+AE68,U+AEBC,U+AF2C,U+AFB8,U+AFC0,U+B044,U+B04A,U+B04C,U+B054,U+B057,U+B05D,U+B098-B099,U+B09C,U+B0A0,U+B0A8-B0A9,U+B0AC,U+B0AE,U+B0B4,U+B108,U+B118,U+B123-B124,U+B137,U+B144,U+B178-B179,U+B180,U+B192-B193,U+B204,U+B20C,U+B274,U+B290,U+B294,U+B298,U+B2A5,U+B2C8,U+B2D0,U+B2E4,U+B2E8,U+B2EB-B2EC,U+B2F5,U+B2F9,U+B2FF-B300,U+B354,U+B358,U+B370,U+B378,U+B3C4,U+B3CC,U+B3D5,U+B3D9,U+B3FC,U+B418,U+B41C,U+B420,U+B428-B429,U+B450,U+B458,U+B4A4,U+B4DC,U+B4E0,U+B4E4,U+B4F1,U+B529-B52A,U+B530,U+B545,U+B54C,U+B550,U+B5A0,U+B5A8,U+B5BC,U+B610,U+B6F0,U+B77C-B77D,U+B780,U+B784,U+B78C,U+B791,U+B798-B799,U+B79C,U+B7A8,U+B7B5,U+B7C9,U+B7EC,U+B7F0,U+B7FF,U+B808,U+B80C,U+B824-B825,U+B82C,U+B838,U+B85C-B85D,U+B860,U+B8CC,U+B8E8-B8E9,U+B8F0,U+B958-B959,U+B974,U+B978,U+B97C,U+B984-B985,U+B9AC-B9AD,U+B9B0,U+B9B4,U+B9BC-B9BD,U+B9C8-B9C9,U+B9CC,U+B9CE,U+B9D0,U+B9DE,U+B9E8,U+BA3C,U+BA40,U+BA48,U+BA54-BA55,U+BA5C,U+BA70,U+BA74,U+BA85,U+BAA8-BAA9,U+BABB,U+BB34,U+BB38,U+BB3C,U+BB44,U+BBF8,U+BBFC,U+BC00,U+BC11,U+BC14,U+BC16,U+BC18,U+BC1B-BC1C,U+BC24,U+BC29,U+BC30-BC31,U+BC34,U+BC84,U+BC88,U+BC95,U+BC97,U+BCA0,U+BCA8,U+BCC0,U+BCC4,U+BCD1,U+BCF4-BCF5,U+BCF8,U+BCFC,U+BD80-BD81,U+BD84,U+BD88-BD89,U+BD99,U+BE0C,U+BE14,U+BE44-BE45,U+BE4C,U+BE54,U+BE5B,U+BE60,U+BE68,U+C0AC-C0AD,U+C0B0,U+C0B4,U+C0BF,U+C0C1,U+C0C8-C0C9,U+C0CC,U+C0E4,U+C11C-C11D,U+C120,U+C124,U+C131,U+C138,U+C13C,U+C158,U+C18C-C18D,U+C190,U+C19F,U+C218,U+C21C,U+C228,U+C288,U+C2A4,U+C2B5,U+C2B9,U+C2DC-C2DD,U+C2E0,U+C2E4,U+C2EC-C2ED,U+C2F1,U+C37C,U+C3E0,U+C4F0,U+C4F8,U+C501,U+C544,U+C548-C54A,U+C54C,U+C558,U+C55E,U+C560,U+C564,U+C571,U+C57C-C57D,U+C591,U+C595,U+C5B4-C5B5,U+C5B8,U+C5C5-C5C6,U+C5C8,U+C5D0,U+C5D4,U+C5D8,U+C5E1,U+C5EC-C5ED,U+C5F0,U+C5F4,U+C605-C606,U+C608,U+C624-C625,U+C628,U+C62C,U+C635,U+C640,U+C644,U+C654-C655,U+C67C,U+C694-C695,U+C6A9,U+C6B0,U+C6B4,U+C6B8,U+C6C1,U+C6C3,U+C6CC,U+C6D0,U+C6E0,U+C6E8,U+C704,U+C720,U+C73C,U+C740,U+C744,U+C74C-C74D,U+C751,U+C758,U+C774,U+C778,U+C77C,U+C784-C785,U+C788,U+C790-C791,U+C7A1,U+C7A5,U+C7AC,U+C800-C801,U+C804,U+C808,U+C810-C811,U+C815,U+C81C,U+C824,U+C838,U+C84C,U+C870-C871,U+C885,U+C8FC,U+C900,U+C904,U+C90D,U+C911,U+C988,U+C99D,U+C9C0-C9C1,U+C9C4,U+C9C8,U+C9D0-C9D1,U+C9D5,U+C9E7,U+C9F8,U+CABD,U+CC29,U+CC3D-CC3E,U+CC44,U+CC98,U+CC9C,U+CCAD,U+CCB4,U+CCE4,U+CD08,U+CD1D,U+CD5C,U+CD94-CD95,U+CD9C,U+CDA4-CDA5,U+CDA9,U+CDC4,U+CDE8,U+CE58,U+CE68,U+CE6D,U+CE74,U+CE7C,U+CE85,U+CE90,U+CE94,U+CEAC,U+CF00,U+CF08,U+CF13,U+CF1C,U+CF24,U+CF2C,U+CF30,U+CF54-CF55,U+CF5C,U+CF69,U+CFC4,U+CFE0,U+CFE8,U+D034,U+D050,U+D06C,U+D074,U+D0A4,U+D0C0,U+D0C4,U+D0C8,U+D0D1,U+D0DC-D0DD,U+D0ED,U+D130,U+D134,U+D14C,U+D154,U+D15C,U+D1A0,U+D1A4,U+D1B5,U+D22C,U+D2B8-D2B9,U+D2BC,U+D2C0,U+D2F0-D2F1,U+D30C,U+D328,U+D32C,U+D37C,U+D398,U+D3A0,U+D3BC,U+D3C9,U+D3EC-D3ED,U+D3F4,U+D45C,U+D478,U+D480,U+D48D,U+D504,U+D50C,U+D53C-D53D,U+D544,U+D558,U+D55C,U+D560,U+D568-D569,U+D56D,U+D574,U+D588-D589,U+D5A5,U+D604,U+D611,U+D614-D615,U+D638,U+D640,U+D648,U+D64D,U+D654-D655,U+D658,U+D65C,U+D68C,U+D69F,U+D6C4,U+D718,U+D761,U+D788,U+D799,U+D7A3}
+/* The company's opening (src/ui/opening.js), over the dark cockpit it fades to. */
+#opening{position:fixed;inset:0;z-index:11;background:#050302;overflow:hidden;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;font-family:'CG Term',ui-monospace,Menlo,monospace}
 /* Start-up (src/ui/power.js): the dark cockpit before anything is on.
    With WebGL the panel is a lit 3D scene on #powerGl (src/ui/powerscene.js)
    and the button is the whole screen (#power.gl). Without it, the drawn plate
@@ -707,6 +734,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 @media (pointer:coarse) and (max-width:599px) and (orientation:portrait){
   #tright{right:calc(12px + var(--sr));bottom:calc(10px + var(--sb));grid-template-columns:repeat(3,44px) 52px;grid-template-rows:repeat(3,44px)}
   #bBrake{grid-area:3/1}#bOD{grid-area:3/2}#bFire{grid-area:3/3}
+  #bBoard{bottom:calc(224px + var(--sb))}body.foot #bBoard{bottom:calc(168px + var(--sb))} /* clear of the buttons, which reach the middle here */
   #thr{grid-area:1/4/4/5}
   body.ahead:not(.space) #tright{grid-template-rows:repeat(4,44px)}body.ahead:not(.space) #thr{grid-area:1/4/5/5}#bThink{grid-area:4/1/5/4}#tright #bThink{width:144px}
   #hudTop,body.touch #hudTop{left:calc(12px + var(--sl));transform:none;max-width:calc(100% - 76px - var(--sl) - var(--sr));justify-content:flex-start}
@@ -824,6 +852,10 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   <div id="lookZone"></div>
   <div id="stickZone"></div>
   <div id="stick" class="glass hide"><div id="knob"></div></div>
+  <div id="tfoot">
+    <button class="tb glass" id="bJump" aria-label="뛰기"><svg class="i" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v12M6 20h12"/></svg>뛰기</button>
+    <button class="tb glass" id="bDash" aria-label="돌진 · 누르고 있으면 전력 달리기"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 6l6 6-6 6"/></svg>돌진</button>
+  </div>
   <div id="tright">
     <div class="tcol">
       <button class="tb glass" id="bGear" aria-label="랜딩 기어"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="14" r="5"/><path d="M12 3v6"/></svg>GEAR</button>
@@ -845,6 +877,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     </div>
   </div>
 </div>
+<button id="bBoard" class="glass press hide"><kbd id="bBoardK"></kbd><span id="bBoardT"></span></button>
 <button id="bPause" class="glass press hide" aria-label="일시 정지"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
 <div id="toast" class="glass"></div>
 
@@ -853,6 +886,12 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     <h1 class="ptitle">출격 준비<i>SORTIE</i></h1>
     <div class="scroll">
     <div class="tline"><span aria-hidden="true">CGNET  tty1</span><div class="verRow"><button type="button" class="upd" id="updBtn"><span class="t">업데이트 확인</span><b class="num"></b></button><p class="ver num" id="startVer"></p></div></div>
+    <h2>기체</h2>
+    <div id="pick" role="group" aria-label="기체">
+      <div class="stage"><canvas id="pickGl" aria-hidden="true"></canvas></div>
+      <div class="names" id="pickNames" aria-live="polite"></div>
+      <button type="button" class="step press" id="pickPrev" aria-label="이전 기체">&lt;</button><button type="button" class="step press" id="pickNext" aria-label="다음 기체">&gt;</button>
+    </div>
     <h2>도시</h2>
     <div class="grid" id="presetsCity"></div>
     <h2>자연 · 공항</h2>
@@ -868,7 +907,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
         <span>왼쪽 화면</span><span>끌어서 조종</span>
         <span>THR 막대</span><span>스로틀</span>
         <span>GEAR · BRAKE</span><span>랜딩 기어 · 브레이크</span>
-        <span>워프 가속 · FTL</span><span>빛날 때 누르기 (우주에서는 초광속)</span>
+        <span id="helpOd">워프 가속 · FTL</span><span id="helpOdT">빛날 때 누르기 (우주에서는 초광속)</span>
         <span>VTOL</span><span>수직 이착륙 · 달과 화성 착륙</span>
         <span>AP · VIEW</span><span>오토파일럿 · 3인칭/조종석 시점</span>
         <span>오른쪽 화면</span><span>끌어서 둘러보기 (설정에서 켜기)</span>
@@ -927,7 +966,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <div class="rowi col"><span>감도</span><input id="sSens" type="range" min="0.5" max="2" step="0.1" aria-label="조종 감도"></div>
       <div class="rowi"><span>상하 반전</span><input type="checkbox" class="switch" id="sInv"></div>
       <div class="rowi"><span>마우스로 조종</span><input type="checkbox" class="switch" id="sMouse"></div>
-      <div class="rowi"><span>워프 가속 쿨다운</span><input type="checkbox" class="switch" id="sCool"></div>
+      <div class="rowi" id="rowCool"><span>워프 가속 쿨다운</span><input type="checkbox" class="switch" id="sCool"></div>
       <div class="rowi"><span>소리</span><input type="checkbox" class="switch" id="sSound"></div>
       <div class="rowi"><span>GPWS 경고음</span><input type="checkbox" class="switch" id="sGpws"></div>
       <div class="rowi col"><span>경고 음성</span><div class="seg" id="sVoice"></div></div>
