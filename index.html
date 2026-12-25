@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.20.4"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.20.5"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -34,6 +34,11 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#000;color:var(--label);
   font:400 15px/1.45 var(--term);font-variant-ligatures:none;font-synthesis:none;
   -webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;touch-action:none}
+/* From the home screen, with the picture under the status bar, iPadOS can give the page a
+   viewport that ends a status bar's height above the glass: a black band along the bottom.
+   A root that much taller than it brings the viewport down to the edge; where the viewport
+   is whole already nothing moves, for the root does not scroll. */
+@media (display-mode:standalone),(display-mode:fullscreen){html{height:calc(100% + var(--st))}}
 body{position:fixed;inset:0}
 button,select,input{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -233,7 +238,7 @@ body.space #hud.warp .arc{stroke:var(--indigo)}
 #bOD{width:84px;height:84px}
 /* On foot: the way out of the craft and back, and the two buttons for the thumb. Everything of the flight's makes way. */
 #tfoot{display:none;position:absolute;right:calc(20px + var(--sr));bottom:calc(22px + var(--sb));align-items:flex-end;gap:14px;pointer-events:auto}
-#tfoot .tb{letter-spacing:.02em;font-size:11px}
+#tfoot .tb{letter-spacing:.02em;font-size:11px}body.flying #tfoot .fw,body:not(.flying) #tfoot .fa{display:none}
 #tfoot #bDash{width:92px;height:92px;font-size:12px}#tfoot #bJump{width:72px;height:72px;margin-bottom:46px}
 #bBoard{position:fixed;left:50%;bottom:calc(116px + var(--sb));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;font-size:14px;font-weight:500;color:var(--label);white-space:nowrap}
 #bBoard kbd,#footKeys kbd{min-width:24px;margin:0;padding:0 7px;line-height:24px;font-size:13px}#bBoard kbd{box-shadow:none;background:var(--accent);color:var(--on-accent)}#bBoard :empty{display:none}
@@ -859,8 +864,8 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   <div id="stickZone"></div>
   <div id="stick" class="glass hide"><div id="knob"></div></div>
   <div id="tfoot">
-    <button class="tb glass" id="bJump" aria-label="점프"><svg class="i" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v12M6 20h12"/></svg>점프</button>
-    <button class="tb glass" id="bDash" aria-label="돌진 · 누르고 있으면 전력 달리기"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 6l6 6-6 6"/></svg>돌진</button>
+    <button class="tb glass" id="bJump" aria-label="점프"><svg class="i" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v12M6 20h12"/></svg><span class="fw">점프</span><span class="fa">상승</span></button>
+    <button class="tb glass" id="bDash" aria-label="돌진 · 누르고 있으면 전력 달리기"><svg class="i fw" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 6l6 6-6 6"/></svg><svg class="i fa" viewBox="0 0 24 24"><path d="M5 13l7 7 7-7M12 20V8M6 4h12"/></svg><span class="fw">돌진</span><span class="fa">하강</span></button>
   </div>
   <div id="tright">
     <div class="tcol">
@@ -920,7 +925,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
         <span>오른쪽 화면</span><span>끌어서 둘러보기 (설정에서 켜기)</span>
       </div>
       <p class="note">선회: 짧게 눌러 30도 넘게 기울이고 손을 떼면 그 기울기로 계속 돕니다. 더 얕으면 수평으로 돌아오고, 계속 누르고 있으면 뒤집힙니다.</p>
-      <p class="note">착륙: 기어를 내리고 470 km/h 이하, 초당 7 m 이하로 내려앉으십시오. 달과 화성에선 VTOL로 천천히 내려가면 됩니다. 바다에는 착륙할 수 없습니다.</p>
+      <p class="note">착륙: 기어를 내리고 470 km/h 이하, 초당 7 m 이하로 내려앉으십시오. 달과 화성에선 VTOL로 천천히 내려가면 됩니다. 바다와 강에는 착륙할 수 없습니다.</p>
       <p class="note">우주: 스로틀을 끝까지 올리고 기수를 들면 스크램제트와 빔코어 추진으로 대기권을 벗어납니다. 우주에서는 로켓이 자동으로 켜지고, 비행 보조(FA)가 기수 방향으로 날게 해줍니다. X로 끄면 순수 궤도 비행입니다.</p>
       <p class="note">오토파일럿(Y): 지금 고도·방향·속도를 붙잡습니다. 켜진 동안 W/S는 목표 고도, A/D는 목표 방향, 스로틀 키는 목표 속도를 조정합니다.</p>
     </details>
@@ -947,7 +952,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <div class="rowi col"><span>그래픽</span><div class="seg" id="sQ"></div></div>
       <div class="rowi col"><span>HUD</span><div class="seg" id="sHud"></div></div>
       <div class="rowi col"><span>시점</span><div class="seg" id="sView"></div></div>
-      <div class="rowi"><span>3인칭 수평 유지 (켜면 하늘이 늘 위 · 루프 땐 카메라가 돌아 따라갑니다)</span><input type="checkbox" class="switch" id="sLevel"></div>
+      <div class="rowi"><span>3인칭 수평 유지 (선회할 때 하늘이 늘 위 · 루프 땐 기체를 따라 넘어갑니다)</span><input type="checkbox" class="switch" id="sLevel"></div>
       <div class="rowi"><span>주변 둘러보기 (오른쪽 마우스 · V · 오른쪽 화면 드래그)</span><input type="checkbox" class="switch" id="sLook"></div>
       <div class="rowi"><span>지도</span><input type="checkbox" class="switch" id="sMap"></div>
       <div class="rowi"><span>지형 안내선 (밤과 구름 속 땅 모양 · 충돌할 곳 · 가장 급한 선회)</span><input type="checkbox" class="switch" id="sLines"></div>
