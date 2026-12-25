@@ -1,0 +1,28 @@
+Recordings in this folder
+=========================
+
+Every file here is cut, looped, filtered and levelled from recordings released
+under CC0 1.0 Universal (public domain dedication):
+  https://creativecommons.org/publicdomain/zero/1.0/
+CC0 needs no credit; this note records where the sounds came from.
+
+  idle      A fighter idling before takeoff (US Government video)   qubodup          https://freesound.org/s/187734/
+  whine     A jet engine on test (US Government video)              qubodup          https://freesound.org/s/205581/
+  burner    A turbojet's afterburner                                TiesWijnen       https://freesound.org/s/413312/
+  rush      Air let out of an inflatable board                      brunoboselli     https://freesound.org/s/457294/
+  boom      A fighter's sonic boom (US Government video)            qubodup          https://freesound.org/s/182050/
+  thump     The first 0.6 s of an explosion (US Government video)   qubodup          https://freesound.org/s/182429/
+  ground    The roll after a blast (US Government video)            qubodup          https://freesound.org/s/182797/
+  scrub     A large stone dragged, one pushed                       CheatinSloth     https://freesound.org/s/738784/
+                                                                    msavioti         https://freesound.org/s/558254/
+  wake      The bow wave of a sailing boat                          Pfannkuchn       https://freesound.org/s/360631/
+  splash    A water splash                                          roboroo          https://freesound.org/s/436792/
+  vent      Air from a vent, "bb - Fans and Drones (Jul 2021)"      by way of        https://github.com/Robj1925/free-sfx-library
+  step1-6   Steps on stone                                          Fantozzi         https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+                                                                    TinyWorlds       https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+  cloth1-3  Fabric rustling                                         Iochi Glaucus    https://opengameart.org/content/fabric-rustling
+
+The Freesound ones were cut from the site's own preview copies (mp3, 128 kbit/s)
+as kept in github.com/DevWolf11/Overbuilt @ 632944a (assets/sfx); scrub, steps and
+cloth by way of github.com/regahr/sound-stash. Better copies: the originals on
+Freesound, which need an account.
