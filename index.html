@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.20.3"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.20.4"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -236,7 +236,13 @@ body.space #hud.warp .arc{stroke:var(--indigo)}
 #tfoot .tb{letter-spacing:.02em;font-size:11px}
 #tfoot #bDash{width:92px;height:92px;font-size:12px}#tfoot #bJump{width:72px;height:72px;margin-bottom:46px}
 #bBoard{position:fixed;left:50%;bottom:calc(116px + var(--sb));transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:9px;min-height:44px;padding:0 20px;font-size:14px;font-weight:500;color:var(--label);white-space:nowrap}
-#bBoard kbd{font:inherit;font-size:11px;color:var(--accent);border:1px solid var(--glass-edge);padding:2px 7px}#bBoard kbd:empty{display:none}
+#bBoard kbd,#footKeys kbd{min-width:24px;margin:0;padding:0 7px;line-height:24px;font-size:13px}#bBoard kbd{box-shadow:none;background:var(--accent);color:var(--on-accent)}#bBoard :empty{display:none}
+#bBoard.keyed{min-height:36px;padding:0 14px 0 7px;box-shadow:none}body:not(.touch):not(.foot) #bBoard.keyed{bottom:91px} /* between the bank scale and the heading tape */
+/* What moves them, shown once, the first time they stand on the ground. */
+#footKeys{position:fixed;left:calc(16px + var(--sl));bottom:calc(36px + var(--sb));z-index:5;display:flex;flex-direction:column;gap:6px;width:max-content;padding:9px 14px 9px 9px;background:var(--glass);font-size:13px;font-weight:500;color:var(--label);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none}
+#footKeys.on{opacity:1;visibility:visible;transition:opacity .4s}#footKeys span{display:inline-flex;align-items:center;gap:4px;word-break:keep-all}#footKeys kbd{flex:none;white-space:nowrap}#footKeys kbd+span{margin-left:4px}
+body.touch #footKeys{top:calc(10px + var(--st));bottom:auto;gap:4px;padding-left:14px;max-width:calc(100% - 172px - var(--sl) - var(--sr))}body.foot:has(#footKeys.on) #navCap{display:none} /* a thumb is on the lower corner; the map has the other one */
+body:not(.foot) #footKeys{display:none}
 #bBoard.away{color:var(--label2);font-size:12px;min-height:36px;padding:0 14px}
 body.foot #bBoard{bottom:calc(28px + var(--sb))}
 body.foot #tfoot{display:flex}
@@ -734,7 +740,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 @media (pointer:coarse) and (max-width:599px) and (orientation:portrait){
   #tright{right:calc(12px + var(--sr));bottom:calc(10px + var(--sb));grid-template-columns:repeat(3,44px) 52px;grid-template-rows:repeat(3,44px)}
   #bBrake{grid-area:3/1}#bOD{grid-area:3/2}#bFire{grid-area:3/3}
-  #bBoard{bottom:calc(224px + var(--sb))}body.foot #bBoard{bottom:calc(168px + var(--sb))} /* clear of the buttons, which reach the middle here */
+  #bBoard{bottom:calc(224px + var(--sb))}body.foot #bBoard{bottom:calc(168px + var(--sb))}/* clear of the buttons, which reach the middle here */
   #thr{grid-area:1/4/4/5}
   body.ahead:not(.space) #tright{grid-template-rows:repeat(4,44px)}body.ahead:not(.space) #thr{grid-area:1/4/5/5}#bThink{grid-area:4/1/5/4}#tright #bThink{width:144px}
   #hudTop,body.touch #hudTop{left:calc(12px + var(--sl));transform:none;max-width:calc(100% - 76px - var(--sl) - var(--sr));justify-content:flex-start}
@@ -853,7 +859,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
   <div id="stickZone"></div>
   <div id="stick" class="glass hide"><div id="knob"></div></div>
   <div id="tfoot">
-    <button class="tb glass" id="bJump" aria-label="뛰기"><svg class="i" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v12M6 20h12"/></svg>뛰기</button>
+    <button class="tb glass" id="bJump" aria-label="점프"><svg class="i" viewBox="0 0 24 24"><path d="M5 11l7-7 7 7M12 4v12M6 20h12"/></svg>점프</button>
     <button class="tb glass" id="bDash" aria-label="돌진 · 누르고 있으면 전력 달리기"><svg class="i" viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 6l6 6-6 6"/></svg>돌진</button>
   </div>
   <div id="tright">
@@ -877,7 +883,8 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
     </div>
   </div>
 </div>
-<button id="bBoard" class="glass press hide"><kbd id="bBoardK"></kbd><span id="bBoardT"></span></button>
+<div id="footKeys" role="status"></div>
+<button id="bBoard" class="glass press hide"><span id="bBoardA"></span><kbd id="bBoardK"></kbd><span id="bBoardT"></span></button>
 <button id="bPause" class="glass press hide" aria-label="일시 정지"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
 <div id="toast" class="glass"></div>
 
