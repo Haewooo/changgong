@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="cg-version" content="2.20.7"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
+<meta name="cg-version" content="2.20.9"><!-- = APP.version; app.js reloads once if they differ (tools/check-rules.mjs) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>창공</title>
 <meta name="description" content="창공 Industries 극초음속 항공우주기 비행 시스템. 오프라인 운용 지원.">
@@ -67,7 +67,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #hudTop{position:absolute;top:calc(12px + var(--st));left:50%;transform:translateX(-50%);display:flex;gap:4px;align-items:center}
 .chip{height:22px;padding:0 8px;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:500;letter-spacing:.06em;white-space:nowrap;color:var(--label)}
 .chip i{width:6px;height:6px;background:var(--label3);transition:background-color .4s ease}
-.chip.good i{background:var(--green)}.chip.warn i{background:var(--yellow)}.chip.bad i{background:var(--red)}.chip.od i{background:var(--indigo)}
+.chip.good i{background:var(--accent)}.chip.warn i{background:#ffb35c}.chip.bad i{background:var(--red)}.chip.od i{background:none;box-shadow:inset 0 0 0 1px var(--accent)}
 .chip.bad{color:#ff8a80;box-shadow:inset 0 0 0 1px var(--red)}
 #loadChip{position:relative;overflow:hidden;font-variant-numeric:tabular-nums}
 #loadChip::before{content:'';position:absolute;inset:0;background:var(--accent);opacity:.2;transform-origin:left;transform:scaleX(var(--p,0));transition:transform .3s linear;pointer-events:none}
@@ -150,8 +150,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .gpws.caution{color:var(--yellow);border-color:var(--yellow)}
 @keyframes gpwsBlink{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.gpws.warning{animation:none}}
-.chip.scr i{background:#5e5ce6}
-.chip.eng i{background:var(--accent)}.chip.ab i{background:#ff9f0a}.chip.fus i{background:#bf5af2}
+.chip.scr i{background:var(--label2)}
+.chip.eng i{background:var(--accent)}.chip.ab i{background:#ffb35c}.chip.fus i{background:none;box-shadow:inset 0 0 0 1px var(--label)}
 #warp{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0}
 /* The warp drive's charge: a frame of light at the edges that tightens and beats faster as it builds (warphit.js), then one edge flash */
 #warpHit{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;--rim:0;--k:0;--c:rgba(222,225,255,.9);transition:opacity .35s ease}
@@ -170,7 +170,8 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke
 #ftlSheet .dest{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 14px;text-align:left}
 #ftlSheet .dest + .dest{box-shadow:inset 0 .5px 0 var(--sep)}
 #ftlSheet .dest .dot{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset -6px -6px 10px rgba(0,0,0,.45)}
-#ftlSheet .dest img{width:44px;height:44px;object-fit:cover;flex:none;background:#1c1c1e}
+#ftlSheet .dest img{width:44px;height:44px;object-fit:cover;flex:none;background:#0b0704}
+#ftlSheet .dest.moon{padding-left:32px}
 #ftlSheet .dest b{display:block;font-size:14px;font-weight:500}
 #ftlSheet .dest span{font-size:12px;color:var(--label2)}
 #ftlSheet .dest kbd{margin-left:auto}
@@ -217,6 +218,7 @@ body.fhud #navCap .clk,body.fhud.space #navCap{display:none}
 #sMid{display:flex;align-items:center;padding:10px 14px}
 body.space #hudBottom,body.space #gearP,body.space #coord,body.space #mapBox,body.space #bGear,body.space #bHover,body.space #bRocket{display:none!important}
 body:not(.space) #bTgt,body:not(.ahead) #bThink,body.space #bThink{display:none}
+body:not(.lockon) #bLock,body.space #bLock{display:none}
 body.fhud #spaceBottom{display:none}
 body.space #hud.warp .arc{stroke:var(--indigo)}
 #spaceHud .cap{transition:box-shadow .4s ease}
@@ -251,8 +253,8 @@ body:not(.foot) #footKeys{display:none}
 #bBoard.away{color:var(--label2);font-size:12px;min-height:36px;padding:0 14px}
 body.foot #bBoard{bottom:calc(28px + var(--sb))}
 body.foot #tfoot{display:flex}
-#msCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000;touch-action:none}#msMark,#msGo,#msIn{position:fixed;z-index:5;color:var(--label);font-size:13px;font-weight:500;white-space:nowrap}#msMark i,#msGo i,#msIn i{font-style:normal;font-size:11px;padding:2px 6px;margin:0 6px;border-radius:6px;border:1px solid currentColor;opacity:.75}#msMark{left:0;top:0;pointer-events:none;text-shadow:0 1px 4px #000}#msGo{left:50%;bottom:calc(172px + var(--sb));transform:translateX(-50%);min-height:44px;padding:0 18px;border-radius:22px;font-size:14px}#msIn{left:50%;top:calc(12px + var(--st));transform:translateX(-50%);display:flex;align-items:center;min-height:44px;padding:0 6px 0 16px;border-radius:22px}#msIn button{min-height:36px;padding:0 14px;border-radius:18px;font-size:13px;color:inherit}#msGo.hide,#msIn.hide,#msMark.hide{display:none}body.aboard #bBoard,body.aboard #bJump,body.aboard #mapBox,body.aboard #footKeys,body.space #msGo,body.space #msMark{display:none!important}
-body.foot #tright,body.foot #fhud,body.foot #hudTop,body.foot #hudBottom,body.foot #odSeq,body.foot #singul,body.foot #gpwsBox,body.foot #aim,body.foot #coord,body.space #bBoard,body.space #tfoot{display:none!important}
+#msCanvas{position:fixed;inset:0;width:100%;height:100%;display:block;background:#000;touch-action:none}#msMark,#msGo,#msIn{position:fixed;z-index:5;color:var(--label);font-size:13px;font-weight:500;white-space:nowrap}#msMark i,#msGo i,#msIn i{font-style:normal;font-size:11px;padding:2px 6px;margin:0 6px;border:1px solid currentColor;opacity:.75}#msMark{left:0;top:0;pointer-events:none;text-shadow:0 1px 4px #000}#msGo{left:50%;bottom:calc(172px + var(--sb));transform:translateX(-50%);min-height:44px;padding:0 18px;font-size:14px}#msIn{left:50%;top:calc(12px + var(--st));transform:translateX(-50%);display:flex;align-items:center;min-height:44px;padding:0 6px 0 16px}#msIn button{min-height:36px;padding:0 14px;font-size:13px;color:inherit;box-shadow:inset 0 0 0 1px var(--label3)}#msGo.hide,#msIn.hide,#msMark.hide{display:none}body.aboard #bBoard,body.aboard #bJump,body.aboard #mapBox,body.aboard #footKeys,body.space #msGo,body.space #msMark{display:none!important}
+body.foot #tright,body.foot #fhud,body.foot #hudTop,body.foot #hudBottom,body.foot #odSeq,body.foot #singul,body.foot #gpwsBox,body.foot #aim,body.foot #coord,body.space #bBoard,body.space #tfoot,body.hq #bBoard,body.hq #tfoot{display:none!important}
 #bOD.ready{color:#d6d5ff;box-shadow:inset 0 0 0 1px var(--indigo);background:rgba(125,122,255,.28)}
 #thr{width:60px;height:236px;position:relative;overflow:hidden;touch-action:none}
 #thr::before{content:'';position:absolute;inset:0 0 0 auto;width:8px;background:repeating-linear-gradient(to top,var(--label3) 0 1px,transparent 1px 10%);pointer-events:none}
@@ -396,11 +398,11 @@ input[type=range]::-moz-range-thumb{width:12px;height:24px;border-radius:0;backg
 @font-face{font-family:'Orbitron Logo';src:url(fonts/orbitron-logo.woff2) format('woff2');font-weight:400 900;font-display:block}
 /* The sortie menu carries on from the sign-in terminal: its header line, a panel title on the hairline, rows. */
 #start .sheet{position:relative;overflow:visible;display:flex;flex-direction:column;padding:0}
-#start .sheet>.scroll{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:20px 16px 16px;min-height:0}
+#start .sheet>.scroll{overflow:auto;overscroll-behavior:contain;touch-action:pan-y;margin-top:10px;padding:10px 16px 16px;min-height:0}
 /* The sortie button stays at the foot of the list's window: on a phone the list is taller than the screen. */
 #start #goBtn{position:sticky;bottom:0;z-index:2;box-shadow:inset 0 0 0 1px var(--label),0 -14px 0 #0b0704,0 16px 0 #0b0704}
 #start #goBtn:not(:hover):not(:focus-visible):not(:active){background:#0b0704}
-#start .ptitle{position:absolute;top:0;left:10px;margin:0;padding:0 6px;transform:translateY(-50%);background:#0b0704;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.04em;color:var(--label2);white-space:nowrap}
+#start .ptitle{position:absolute;z-index:3;top:0;left:10px;margin:0;padding:0 6px;transform:translateY(-50%);background:#0b0704;font-size:12px;line-height:16px;font-weight:400;letter-spacing:.04em;color:var(--label2);white-space:nowrap}
 #start .ptitle i{font-style:normal;margin-left:1.5ch;color:var(--label3)}
 #start .tline{display:flex;justify-content:space-between;align-items:baseline;gap:2ch;margin:0 0 4px;font-size:12px;color:var(--label3);white-space:pre}
 #start .tline .verRow{margin:0}
@@ -746,9 +748,11 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 @media (pointer:coarse) and (max-width:599px) and (orientation:portrait){
   #tright{right:calc(12px + var(--sr));bottom:calc(10px + var(--sb));grid-template-columns:repeat(3,44px) 52px;grid-template-rows:repeat(3,44px)}
   #bBrake{grid-area:3/1}#bOD{grid-area:3/2}#bFire{grid-area:3/3}
+  body.lockon:not(.space) #tright{grid-template-rows:repeat(4,44px)}body.lockon:not(.space) #thr{grid-area:1/4/5/5}#bLock{grid-area:4/3}
   #bBoard{bottom:calc(224px + var(--sb))}body.foot #bBoard{bottom:calc(168px + var(--sb))}/* clear of the buttons, which reach the middle here */
   #thr{grid-area:1/4/4/5}
   body.ahead:not(.space) #tright{grid-template-rows:repeat(4,44px)}body.ahead:not(.space) #thr{grid-area:1/4/5/5}#bThink{grid-area:4/1/5/4}#tright #bThink{width:144px}
+  body.ahead.lockon #bThink{grid-area:4/1/5/3}body.ahead.lockon #tright #bThink{width:94px}
   #hudTop,body.touch #hudTop{left:calc(12px + var(--sl));transform:none;max-width:calc(100% - 76px - var(--sl) - var(--sr));justify-content:flex-start}
 }
 /* Phone landscape: throttle at the right edge, warp, missile and brake beside it,
@@ -756,6 +760,8 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 @media (pointer:coarse) and (max-height:599px) and (orientation:landscape){
   #tright{right:calc(10px + var(--sr));bottom:calc(8px + var(--sb));grid-template-columns:repeat(6,38px) 4px 44px 48px;grid-template-rows:repeat(3,44px);column-gap:6px;row-gap:8px}
   #bOD{grid-area:1/8}#bFire{grid-area:2/8}#bBrake{grid-area:3/8}
+  #bLock{grid-area:2/6}#tright #bLock{width:38px;height:38px;font-size:7.5px}#tright #bLock svg.i{width:15px;height:15px}
+  body.ahead.lockon #bLock{grid-area:2/4}/* beside the wide one, not under it */
   #thr{grid-area:1/9/4/10}
   #bThink{grid-area:2/5/3/8}#tright #bThink{width:82px}
   #tright #thr{width:48px}
@@ -879,6 +885,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
       <button class="tb glass" id="bRocket" aria-label="빔코어 추진 수동"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></svg>ANTI</button>
       <button class="tb glass" id="bTgt" aria-label="목표 고르기"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></svg>TARGET</button>
       <button class="tb glass" id="bFire" aria-label="미사일 발사"><svg class="i" viewBox="0 0 24 24"><path d="M12 2l3 5v9l-3 2-3-2V7z"/><path d="M9 14l-3 4M15 14l3 4M12 18v4"/></svg>MSL</button>
+      <button class="tb glass" id="bLock" aria-label="락온 대상 바꾸기"><svg class="i" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.2"/></svg>LOCK</button>
       <button class="tb glass" id="bEject" aria-label="비상 탈출, 두 번 누르기"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M6 21h12"/></svg>EJECT</button>
       <button class="tb glass" id="bView" aria-label="시점 바꾸기"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>VIEW</button>
     </div>
@@ -892,7 +899,7 @@ body.touch #coord{max-width:calc(50vw - 230px);overflow:hidden;text-overflow:ell
 <div id="footKeys" role="status"></div>
 <div id="msMark" class="hide" aria-hidden="true"><b>모선</b><i>베타</i><span class="num"></span></div>
 <button type="button" id="msGo" class="glass hide">모선으로 들어가기<i>베타</i></button>
-<div id="msIn" class="glass hide"><span>모선 안</span><i>베타</i><button type="button" id="msOut">조종석으로</button></div>
+<div id="msIn" class="glass hide"><span>모선 안</span><i>베타</i><span id="msFar" class="num"></span><button type="button" id="msOut">조종석으로</button></div>
 <button id="bBoard" class="glass press hide"><span id="bBoardA"></span><kbd id="bBoardK"></kbd><span id="bBoardT"></span></button>
 <button id="bPause" class="glass press hide" aria-label="일시 정지"><svg class="i" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
 <div id="toast" class="glass"></div>

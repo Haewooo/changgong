@@ -1,0 +1,1 @@
+{"groups": [{"kind": "plain", "vo": 0, "vn": 1030, "io": 24720, "n": 4404, "i32": false, "name": "lid"}, {"kind": "plain", "vo": 33528, "vn": 1042, "io": 58536, "n": 2046, "i32": false, "name": "pit"}], "hulls": [{"group": 0, "io": 62628, "n": 31764, "i32": false}, {"group": 2, "io": 126156, "n": 65430, "i32": false}], "hinge": [0, 0.6, 3.98]}

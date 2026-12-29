@@ -20,6 +20,7 @@ CC0 needs no credit; this note records where the sounds came from.
   vent      Air from a vent, "bb - Fans and Drones (Jul 2021)"      by way of        https://github.com/Robj1925/free-sfx-library
   step1-6   Steps on stone                                          Fantozzi         https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
                                                                     TinyWorlds       https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud
+  hull      The engine of a ferry, from the stairs to its engine room mrmayo          https://freesound.org/s/74915/
   cloth1-3  Fabric rustling                                         Iochi Glaucus    https://opengameart.org/content/fabric-rustling
 
 The Freesound ones were cut from the site's own preview copies (mp3, 128 kbit/s)
